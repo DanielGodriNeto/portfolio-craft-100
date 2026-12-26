@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Godri Neto | Systems &amp; AI Engineer</title>
+  <meta name="description" content="Software & AI engineer based in Curitiba. Building fast Rust browsers, tested APIs, and reproducible ML systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__b1"></div>
+    <div class="ambient__b2"></div>
+  </div>
+
+  <!-- Top Header + Central Glassmorphic Dock -->
+  <header class="topbar">
+    <a href="#top" class="brand" id="brandBtn">Daniel Godri</a>
+
+    <nav class="dock" aria-label="Primary">
+      <button type="button" class="dock-btn is-active" id="dockWork" title="Work">Work</button>
+      <button type="button" class="dock-btn" id="dockAbout" title="About me">About me</button>
+      <a href="mailto:godrineto@gmail.com" class="dock-btn" title="Email">Email</a>
+      <button type="button" class="dock-btn dock-close" id="dockClose" hidden>× Close project</button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="connect-wrap">
+        <button type="button" class="text-btn" id="connectBtn">Connect</button>
+        <div class="connect-tray" id="connectTray" hidden>
+          <a href="https://github.com/DanielGodriNeto" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/danielgodrineto/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="mailto:godrineto@gmail.com">Email</a>
+        </div>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle light/dark theme">
+        <span class="theme-icon" id="themeIcon">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Home View (100vh + Infinite Horizontal Track) -->
+  <main id="homeView" class="home-view">
+    <section class="manifesto-wrap">
+      <p class="manifesto">
+        Software &amp; AI engineer based in Curitiba.<br />
+        Building fast Rust browsers, tested APIs, and<br />
+        reproducible ML systems with measured limits.
+      </p>
+    </section>
+
+    <section class="rail-wrap" aria-label="Selected Projects">
+      <div class="rail-track" id="railTrack">
+        <article class="feature-tile" data-case="godri" tabindex="0">
+          <div class="tile-media">
+            <img src="assets/ecos-da-vanguarda-cover.png" alt="Godri Browser" loading="eager" />
+          </div>
+          <div class="tile-info">
+            <span class="tile-cat">SYSTEMS · RUST</span>
+            <h2>Godri Browser</h2>
+          </div>
+        </article>
+
+        <article class="feature-tile" data-case="culling" tabindex="0">
+          <div class="tile-media">
+            <img src="assets/gpu-terrain.jpg" alt="Godri-Culling" loading="eager" />
+          </div>
+          <div class="tile-info">
+            <span class="tile-cat">GRAPHICS · SODIUM</span>
+            <h2>Godri-Culling</h2>
+          </div>
+        </article>
+
+        <article class="feature-tile" data-case="jokenpo" tabindex="0">
+          <div class="tile-media">
+            <img src="assets/jokenpo.png" alt="Jokenpô Engine" loading="eager" />
+          </div>
+          <div class="tile-info">
+            <span class="tile-cat">PLAYABLE UI · NODE</span>
+            <h2>Jokenpô Engine</h2>
+          </div>
+        </article>
+
+        <article class="feature-tile" data-case="pulsehook" tabindex="0">
+          <div class="tile-media">
+            <img src="assets/projects.png" alt="PulseHook API" loading="eager" />
+          </div>
+          <div class="tile-info">
+            <span class="tile-cat">FASTAPI · PG16</span>
+            <h2>PulseHook API</h2>
+          </div>
+        </article>
+
+        <article class="feature-tile" data-case="minecraft" tabindex="0">
+          <div class="tile-media">
+            <img src="assets/proof.png" alt="Minecraft Diamond Agent" loading="eager" />
+          </div>
+          <div class="tile-info">
+            <span class="tile-cat">AI AGENT · 71/100</span>
+            <h2>Minecraft Agent</h2>
+          </div>
+        </article>
+
+        <article class="feature-tile" data-case="overreact" tabindex="0">
+          <div class="tile-media">
+            <img src="assets/hero.png" alt="Overreact Lab" loading="eager" />
+          </div>
+          <div class="tile-info">
+            <span class="tile-cat">QUANT · 54 TESTS</span>
+            <h2>Overreact Lab</h2>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Case Study Split-Screen View (mthomaz-style) -->
+  <section id="caseView" class="case-view" hidden>
+    <div class="case-split">
+      <div class="case-left">
+        <span class="micro-label" id="caseCat">SYSTEMS · RUST</span>
+        <h1 class="case-title" id="caseTitle">GODRI BROWSER</h1>
+        <p class="case-desc" id="caseDesc"></p>
+        <div class="case-specs" id="caseSpecs"></div>
+        <a id="caseRepo" href="#" target="_blank" rel="noreferrer" class="case-cta">View Repository →</a>
+      </div>
+      <div class="case-right">
+        <img id="caseImg" src="" alt="" />
+        <div class="ribbed-veil" id="ribbedVeil" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="case-chapters" id="caseChapters"></div>
+
+    <footer class="more-projects">
+      <span class="micro-label">MORE PROJECTS</span>
+      <div class="more-bg-title" id="moreBgTitle" aria-hidden="true">GODRI</div>
+      <div class="more-grid" id="moreGrid"></div>
+    </footer>
+  </section>
+
+  <!-- About Me Fullscreen Overlay -->
+  <dialog id="aboutDialog" class="about-dialog">
+    <div class="about-inner">
+      <span class="micro-label">ABOUT ME</span>
+      <h2 class="about-hero">Welcome, I am<br />Daniel Godri Neto.</h2>
+      <p class="about-lead">
+        Computer Science student at PUCPR (Curitiba, Brazil). I build fast native software in Rust, tested backend APIs, and reproducible AI/ML systems — always reporting real numbers alongside their limits.
+      </p>
+      <div class="about-cols">
+        <div>
+          <span class="micro-label">(01) CORE CAPABILITIES</span>
+          <ul>
+            <li>Systems &amp; Native UI (Rust, Servo/Chromium)</li>
+            <li>Backend &amp; SQL (FastAPI, PostgreSQL 16, CTEs)</li>
+            <li>AI Agents &amp; Quant Testing (Python, Playwright)</li>
+          </ul>
+        </div>
+        <div>
+          <span class="micro-label">(02) DIRECT CONTACT</span>
+          <ul>
+            <li><a href="https://github.com/DanielGodriNeto" target="_blank" rel="noreferrer">github.com/DanielGodriNeto</a></li>
+            <li><a href="https://www.linkedin.com/in/danielgodrineto/" target="_blank" rel="noreferrer">linkedin.com/in/danielgodrineto</a></li>
+            <li><a href="mailto:godrineto@gmail.com">godrineto@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <button type="button" class="text-btn" id="aboutClose">× Close</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
