@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "meta": {
+    "version": "1.0.0",
+    "sources": ["mthomaz.com", "lusion.co"],
+    "description": "Tokens de baseline extraídos de mthomaz.com e lusion.co para consumo direto no código."
+  },
+  "baselines": {
+    "mthomaz.com": {
+      "theme": "editorial-light",
+      "colors": {
+        "bg": "#F5F4F0",
+        "surface": "#ECEAE4",
+        "ink": "#141413",
+        "inkMuted": "#6B6A65",
+        "border": "rgba(20, 20, 19, 0.12)",
+        "accent": "#141413"
+      },
+      "typography": {
+        "display": "\"PP Neue Montreal\", \"Inter\", system-ui, sans-serif",
+        "body": "\"PP Neue Montreal\", \"Inter\", system-ui, sans-serif",
+        "mono": "\"JetBrains Mono\", ui-monospace, monospace",
+        "scale": {
+          "hero": "clamp(2.75rem, 6vw, 5.5rem)",
+          "h2": "clamp(1.75rem, 3.2vw, 3rem)",
+          "body": "1rem",
+          "meta": "0.75rem",
+          "minMetaPx": 11,
+          "minBodyPx": 14
+        },
+        "lineHeight": {
+          "tight": 1.05,
+          "snug": 1.25,
+          "normal": 1.5
+        }
+      },
+      "spacing": {
+        "gridGutter": "24px",
+        "sectionY": "clamp(4rem, 10vw, 8.5rem)",
+        "containerMax": "1440px",
+        "containerPadding": "clamp(1.25rem, 4vw, 3rem)"
+      },
+      "radii": {
+        "none": "0px",
+        "sm": "4px",
+        "md": "8px",
+        "pill": "9999px"
+      },
+      "motion": {
+        "editorialReveal": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "durationFast": "240ms",
+        "durationBase": "520ms",
+        "durationSlow": "800ms"
+      }
+    },
+    "lusion.co": {
+      "theme": "cinema-dark",
+      "colors": {
+        "bg": "#0A0A0B",
+        "surface": "#121215",
+        "ink": "#F4F4F6",
+        "inkMuted": "#8E8E98",
+        "border": "rgba(244, 244, 246, 0.1)",
+        "accent": "#E6FF2B"
+      },
+      "typography": {
+        "display": "\"Aeonik\", \"Space Grotesk\", system-ui, sans-serif",
+        "body": "\"Aeonik\", \"Inter\", system-ui, sans-serif",
+        "mono": "\"IBM Plex Mono\", ui-monospace, monospace",
+        "scale": {
+          "hero": "clamp(3rem, 7.5vw, 7rem)",
+          "h2": "clamp(2rem, 4vw, 3.75rem)",
+          "body": "1rem",
+          "meta": "0.6875rem",
+          "minMetaPx": 11,
+          "minBodyPx": 14
+        },
+        "lineHeight": {
+          "tight": 0.98,
+          "snug": 1.18,
+          "normal": 1.45
+        }
+      },
+      "spacing": {
+        "gridGutter": "20px",
+        "sectionY": "clamp(5rem, 12vw, 10rem)",
+        "containerMax": "1600px",
+        "containerPadding": "clamp(1.25rem, 4vw, 3.5rem)"
+      },
+      "radii": {
+        "none": "0px",
+        "sm": "6px",
+        "md": "12px",
+        "pill": "9999px"
+      },
+      "motion": {
+        "cinemaEase": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "durationFast": "280ms",
+        "durationBase": "640ms",
+        "durationSlow": "1100ms"
+      }
+    }
+  },
+  "breakpoints": {
+    "xs": 320,
+    "sm": 375,
+    "mobile": 390,
+    "tablet": 768,
+    "desktop": 1440
+  },
+  "qaGates": {
+    "replicaCompare": {
+      "layout": 95,
+      "style": 95,
+      "pixels": 85,
+      "motion": 90
+    }
+  }
+}
