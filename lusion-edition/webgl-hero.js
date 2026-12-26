@@ -1,7 +1,9 @@
 (() => {
+  const stage = document.getElementById("webglStage");
   const canvas = document.getElementById("threeHero");
   const asciiPre = document.getElementById("asciiHero");
-  if (!canvas || !window.THREE) return;
+  const readout = document.getElementById("orbitReadout");
+  if (!canvas || !stage || !window.THREE) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const scene = new THREE.Scene();
@@ -12,8 +14,8 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
 
-  const amb = new THREE.AmbientLight(0xffffff, 0.75);
-  const key = new THREE.DirectionalLight(0xffffff, 2.4);
+  const amb = new THREE.AmbientLight(0xffffff, 0.8);
+  const key = new THREE.DirectionalLight(0xffffff, 2.5);
   key.position.set(4, 5, 6);
   const rim = new THREE.PointLight(0x0016ec, 5, 25);
   rim.position.set(-4, -3, 4);
@@ -34,7 +36,6 @@
   ring2.rotation.y = Math.PI / 4;
   group.add(knot, cage, ring1, ring2);
 
-  // 400 floating particles
   const pCount = 400;
   const pPos = new Float32Array(pCount * 3);
   for (let i = 0; i < pCount * 3; i += 1) pPos[i] = (Math.random() - 0.5) * 14;
@@ -44,30 +45,49 @@
   const particles = new THREE.Points(pGeo, pMat);
   scene.add(particles);
 
-  // Real 360-degree drag orbit + inertia
   let dragging = false;
   let lastX = 0;
   let lastY = 0;
-  let velX = 0.004;
-  let velY = 0.002;
+  let velX = 0.003;
+  let velY = 0.0015;
   let pulse = 0;
+  window.__HERO_ROT__ = { x: 0, y: 0 };
 
-  canvas.addEventListener("pointerdown", (e) => {
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button, input, form")) return;
     dragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
     pulse = 0.14;
+    stage.setPointerCapture?.(e.pointerId);
   });
+
   window.addEventListener("pointermove", (e) => {
     if (!dragging) return;
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
-    velX = dx * 0.008;
-    velY = dy * 0.008;
+    group.rotation.y += dx * 0.012;
+    group.rotation.x += dy * 0.012;
+    velX = dx * 0.006;
+    velY = dy * 0.006;
     lastX = e.clientX;
     lastY = e.clientY;
   });
+
   window.addEventListener("pointerup", () => { dragging = false; });
+
+  document.getElementById("btnZoomIn")?.addEventListener("click", () => { camera.position.z = Math.max(4.2, camera.position.z - 0.8); });
+  document.getElementById("btnZoomOut")?.addEventListener("click", () => { camera.position.z = Math.min(11, camera.position.z + 0.8); });
+  document.getElementById("btnReset3d")?.addEventListener("click", () => {
+    group.rotation.set(0, 0, 0);
+    camera.position.z = 7.2;
+    velX = 0.003;
+    velY = 0.0015;
+  });
+  document.getElementById("btnWire3d")?.addEventListener("click", (e) => {
+    matAccent.wireframe = !matAccent.wireframe;
+    e.target.textContent = matAccent.wireframe ? "SOLID" : "WIREFRAME";
+  });
 
   window.addEventListener("resize", () => {
     const w = canvas.clientWidth;
@@ -87,7 +107,6 @@
   new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   syncTheme();
 
-  // Live ASCII sampler for ASCII theme
   const sampleCv = document.createElement("canvas");
   sampleCv.width = 96;
   sampleCv.height = 36;
@@ -113,11 +132,11 @@
   let frameCount = 0;
   function animate() {
     requestAnimationFrame(animate);
-    group.rotation.y += velX;
-    group.rotation.x += velY;
     if (!dragging) {
-      velX = velX * 0.96 + 0.003 * 0.04;
-      velY = velY * 0.96 + 0.0015 * 0.04;
+      group.rotation.y += velX;
+      group.rotation.x += velY;
+      velX = velX * 0.95 + 0.003 * 0.05;
+      velY = velY * 0.95 + 0.0015 * 0.05;
     }
     pulse *= 0.9;
     const s = 1 + pulse;
@@ -125,6 +144,12 @@
     ring1.rotation.z += 0.006;
     ring2.rotation.x -= 0.005;
     particles.rotation.y -= 0.001;
+    window.__HERO_ROT__ = { x: group.rotation.x, y: group.rotation.y };
+    if (readout) {
+      const degY = Math.round(((group.rotation.y * 180) / Math.PI) % 360 + 360) % 360;
+      const degX = Math.round(((group.rotation.x * 180) / Math.PI) % 360 + 360) % 360;
+      readout.textContent = `ROT ${String(degY).padStart(3, "0")}° / ${String(degX).padStart(3, "0")}°`;
+    }
     renderer.render(scene, camera);
     frameCount += 1;
     if (frameCount % 2 === 0) renderAscii();

@@ -16,24 +16,26 @@
     <div class="preloader-count" id="preloaderCount">000</div>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="cursor-pill" id="cursorPill" aria-hidden="true">[VIEW &amp; TEST]</div>
+  <img class="list-preview" id="listPreview" src="assets/gpu-terrain.jpg" alt="" width="320" height="200" aria-hidden="true" />
 
   <header class="site-header">
     <a href="#top" class="brand-mark">GODRI <span class="brand-kanji" aria-hidden="true">鯉</span></a>
 
     <div class="header-pills">
-      <button type="button" class="pill-btn" id="soundBtn" aria-pressed="false" title="Toggle Ambient Sound">
+      <button type="button" class="pill-btn magnetic" id="soundBtn" aria-pressed="false" title="Toggle Ambient Sound">
         <canvas id="soundWave" width="28" height="16" aria-hidden="true"></canvas>
         <span id="soundLabel">SOUND OFF</span>
       </button>
 
-      <button type="button" class="pill-btn" id="themeCycleBtn" title="Cycle Light / Dark / ASCII / Death Note (M)">
+      <button type="button" class="pill-btn magnetic" id="themeCycleBtn" title="Cycle Light / Dark / ASCII / Death Note (M)">
         <span class="theme-dot" aria-hidden="true"></span>
         <span id="themeName">LIGHT</span>
       </button>
 
       <a href="#contact" class="pill-btn pill-cta magnetic">LET'S TALK <span class="dot-accent" aria-hidden="true"></span></a>
-      <button type="button" class="pill-btn" id="menuBtn" aria-expanded="false">MENU <span aria-hidden="true">••</span></button>
+      <button type="button" class="pill-btn magnetic" id="menuBtn" aria-expanded="false">MENU <span aria-hidden="true">••</span></button>
     </div>
   </header>
 
@@ -63,11 +65,10 @@
         </p>
       </div>
 
-      <div class="webgl-stage">
+      <div class="webgl-stage" id="webglStage">
         <canvas id="threeHero"></canvas>
         <pre class="ascii-hero" id="asciiHero" aria-hidden="true"></pre>
 
-        <!-- Death Note ASCII Overlay (active in deathnote theme) -->
         <div class="dn-overlay" id="dnOverlay">
           <pre class="dn-ascii" aria-hidden="true">
    ______   _______  _______ _________          _        _______ _________ _______
@@ -81,7 +82,7 @@
           </pre>
           <div class="dn-rules">
             <p><strong>RULE I:</strong> Every benchmark ships with its exact confidence interval and limit.</p>
-            <p><strong>RULE II:</strong> Any bug written in the DEV NOTE below is struck from production.</p>
+            <p><strong>RULE II:</strong> Any bug written in the DEV NOTE is struck from production (<span id="dnCount">0</span> eliminated).</p>
             <form class="dn-form" id="dnForm">
               <input id="dnInput" type="text" placeholder="Write a bug to eliminate..." autocomplete="off" />
               <button type="submit">STRIKE</button>
@@ -90,15 +91,18 @@
           </div>
         </div>
 
-        <div class="stage-overlay">
-          <span>+</span>
-          <span>DRAG TO ORBIT 360° · CLICK TO PULSE · SCROLL TO EXPLORE</span>
-          <span>+</span>
+        <div class="stage-hud">
+          <span id="orbitReadout">ROT 000° / 000°</span>
+          <div class="stage-controls">
+            <button type="button" id="btnZoomIn">+</button>
+            <button type="button" id="btnZoomOut">-</button>
+            <button type="button" id="btnWire3d">WIREFRAME</button>
+            <button type="button" id="btnReset3d">RESET 360°</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Kinetic Marquee -->
     <div class="marquee-strip" aria-hidden="true">
       <div class="marquee-track">
         <span>RUST · FASTAPI · POSTGRESQL 16 · THREE.JS · PLAYWRIGHT · KOI ASCII · </span>
@@ -106,18 +110,21 @@
       </div>
     </div>
 
-    <!-- Featured Work -->
     <section id="work" class="work-section">
       <div class="section-head">
         <div>
           <span class="eyebrow">01 // FEATURED WORK (CLICK TO OPEN &amp; TEST)</span>
           <h2>Selected Engineering</h2>
         </div>
-        <span class="head-note">06 INTERACTIVE CASES</span>
+        <div class="layout-switch" role="group" aria-label="Layout mode">
+          <button type="button" class="ls-btn is-active" data-layout="grid">GRID</button>
+          <button type="button" class="ls-btn" data-layout="list">LIST</button>
+          <button type="button" class="ls-btn" data-layout="horizontal">HORIZONTAL</button>
+        </div>
       </div>
 
-      <div class="work-grid" id="workGrid">
-        <article class="project-card" data-case="culling" tabindex="0">
+      <div class="work-grid" id="workGrid" data-layout="grid">
+        <article class="project-card" data-case="culling" data-img="assets/gpu-terrain.jpg" tabindex="0">
           <div class="project-media"><img src="assets/gpu-terrain.jpg" alt="Godri-Culling GPU terrain" width="1600" height="900" loading="eager" /></div>
           <div class="project-meta">
             <span class="scramble-tag">GRAPHICS • SODIUM • GPU CULLING</span>
@@ -125,7 +132,7 @@
           </div>
         </article>
 
-        <article class="project-card" data-case="godri" tabindex="0">
+        <article class="project-card" data-case="godri" data-img="assets/ecos-da-vanguarda-cover.png" tabindex="0">
           <div class="project-media"><img src="assets/ecos-da-vanguarda-cover.png" alt="Godri Browser Rust" width="858" height="475" loading="eager" /></div>
           <div class="project-meta">
             <span class="scramble-tag">RUST • DUAL-ENGINE • 1,600+ TESTS</span>
@@ -133,7 +140,7 @@
           </div>
         </article>
 
-        <article class="project-card" data-case="jokenpo" tabindex="0">
+        <article class="project-card" data-case="jokenpo" data-img="assets/jokenpo.png" tabindex="0">
           <div class="project-media"><img src="assets/jokenpo.png" alt="Jokenpô Playable Terminal" width="1800" height="1502" loading="eager" /></div>
           <div class="project-meta">
             <span class="scramble-tag">PLAYABLE UI • NODE TESTED • 5 MODES</span>
@@ -141,7 +148,7 @@
           </div>
         </article>
 
-        <article class="project-card" data-case="pulsehook" tabindex="0">
+        <article class="project-card" data-case="pulsehook" data-img="assets/projects.png" tabindex="0">
           <div class="project-media"><img src="assets/projects.png" alt="PulseHook API" width="1920" height="1200" loading="eager" /></div>
           <div class="project-meta">
             <span class="scramble-tag">FASTAPI • PG16 • 113.4X SPEEDUP</span>
@@ -149,7 +156,7 @@
           </div>
         </article>
 
-        <article class="project-card" data-case="minecraft" tabindex="0">
+        <article class="project-card" data-case="minecraft" data-img="assets/proof.png" tabindex="0">
           <div class="project-media"><img src="assets/proof.png" alt="Minecraft Diamond Agent" width="1920" height="1200" loading="eager" /></div>
           <div class="project-meta">
             <span class="scramble-tag">AI AGENT • 71/100 RUNS • 14 SKILLS</span>
@@ -157,7 +164,7 @@
           </div>
         </article>
 
-        <article class="project-card" data-case="overreact" tabindex="0">
+        <article class="project-card" data-case="overreact" data-img="assets/hero.png" tabindex="0">
           <div class="project-media"><img src="assets/hero.png" alt="Overreact Quant Lab" width="1920" height="1200" loading="eager" /></div>
           <div class="project-meta">
             <span class="scramble-tag">QUANT LAB • 54 TESTS • BONFERRONI</span>
@@ -167,7 +174,6 @@
       </div>
     </section>
 
-    <!-- Interactive Architecture Accordion -->
     <section id="architecture" class="arch-section">
       <span class="eyebrow">02 // ARCHITECTURE &amp; CAPABILITIES</span>
       <div class="arch-list">
@@ -186,7 +192,6 @@
       </div>
     </section>
 
-    <!-- Clean Koi-ASCII Stage (No giant slider bar) -->
     <section id="koi-stage" class="scrub-section">
       <div class="scrub-words" aria-hidden="true">
         <span id="scrubLeft">KOI</span>
@@ -200,14 +205,13 @@
       </p>
     </section>
 
-    <!-- Measured Proof -->
     <section id="proof" class="proof-section">
       <span class="eyebrow">03 // MEASURED PROOF &amp; LIMITS</span>
       <div class="proof-grid">
-        <div class="proof-cell"><strong class="count-num" data-val="71" data-suffix="/100">71/100</strong><span>Minecraft Agent (Easy, 1 world, 95% CI 62–80%)</span></div>
-        <div class="proof-cell"><strong class="count-num" data-val="113.4" data-dec="1" data-suffix="×">113.4×</strong><span>PulseHook PG16 CTEs (50k rows EXPLAIN ANALYZE)</span></div>
-        <div class="proof-cell"><strong class="count-num" data-val="76.8" data-dec="1" data-suffix="×">76.8×</strong><span>SQLite 60k-row :memory: benchmark (17/17 pytest)</span></div>
-        <div class="proof-cell"><strong class="count-num" data-val="1.90" data-dec="2" data-suffix="×">1.90×</strong><span>Playwright 4-worker POM speedup (8/8 specs)</span></div>
+        <div class="proof-cell"><strong>71/100</strong><span>Minecraft Agent (Easy, 1 world, 95% CI 62–80%)</span></div>
+        <div class="proof-cell"><strong>113.4×</strong><span>PulseHook PG16 CTEs (50k rows EXPLAIN ANALYZE)</span></div>
+        <div class="proof-cell"><strong>76.8×</strong><span>SQLite 60k-row :memory: benchmark (17/17 pytest)</span></div>
+        <div class="proof-cell"><strong>1.90×</strong><span>Playwright 4-worker POM speedup (8/8 specs)</span></div>
       </div>
     </section>
   </main>
@@ -219,12 +223,11 @@
       <div class="footer-links">
         <a href="https://github.com/DanielGodriNeto" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/danielgodrineto/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="mailto:godrineto@gmail.com">godrineto@gmail.com</a>
+        <button type="button" id="copyEmailBtn" class="copy-email">godrineto@gmail.com (Copy)</button>
       </div>
     </div>
   </footer>
 
-  <!-- Interactive Case Study Modal -->
   <div class="case-modal" id="caseModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle">
     <div class="cm-left">
       <span class="eyebrow" id="cmCat">SYSTEMS</span>
@@ -233,6 +236,8 @@
       <div class="cm-specs" id="cmSpecs"></div>
       <div class="cm-demo" id="cmDemo"></div>
       <div class="cm-actions">
+        <button type="button" id="cmPrev" class="pill-btn">← PREV</button>
+        <button type="button" id="cmNext" class="pill-btn">NEXT →</button>
         <a id="cmRepo" href="#" target="_blank" rel="noreferrer" class="pill-btn pill-cta">VIEW REPOSITORY →</a>
         <button type="button" id="cmClose" class="pill-btn">× CLOSE</button>
       </div>
