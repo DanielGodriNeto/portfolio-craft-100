@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Godri Neto — Systems, Rust, Backend &amp; AI</title>
+  <meta name="description" content="Daniel Godri Neto — Computer Science (PUCPR). Systems in Rust, FastAPI &amp; PostgreSQL 16, AI Agents, and GPU-driven rendering." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Preloader (Obys brackets + Unseen curtain wipe) -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <span class="preloader-bracket">[</span>
+      <span id="preloaderCount" class="preloader-count">000</span>
+      <span class="preloader-bracket">]</span>
+    </div>
+    <div class="preloader-sub">DANIEL GODRI NETO · CURITIBA · 鯉</div>
+  </div>
+
+  <!-- Floating List Preview (Obys / Dennis) -->
+  <img id="listPreview" class="list-preview" src="assets/ecos-da-vanguarda-cover.png" alt="" width="320" height="200" aria-hidden="true" />
+
+  <!-- Right-Edge Chapter Telemetry Rail -->
+  <nav id="chapterRail" class="chapter-rail" aria-label="Chapters">
+    <div class="rail-track"><div id="railProgress" class="rail-progress"></div></div>
+    <a href="#heroSection" class="rail-link is-active" data-chapter="heroSection">01 HERO</a>
+    <a href="#koiSection" class="rail-link" data-chapter="koiSection">02 KOI</a>
+    <a href="#workSection" class="rail-link" data-chapter="workSection">03 WORK</a>
+    <a href="#labSection" class="rail-link" data-chapter="labSection">04 LAB</a>
+    <a href="#contactSection" class="rail-link" data-chapter="contactSection">05 CONTACT</a>
+  </nav>
+
+  <!-- Floating Liquid-Glass Dock (mthomaz.com) -->
+  <header class="top-bar">
+    <a href="#heroSection" class="brand-mark">
+      <span class="hanko" aria-hidden="true">鯉</span>
+      <span class="brand-name">DANIEL GODRI NETO</span>
+    </a>
+    <div class="status-pill">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span>PUCPR · CS · OPEN TO WORK</span>
+    </div>
+  </header>
+
+  <div id="glassDock" class="glass-dock" role="toolbar" aria-label="Theme and navigation">
+    <div class="dock-group" role="group" aria-label="Theme selector">
+      <button type="button" class="dock-btn is-active" data-theme-btn="dark">DARK</button>
+      <button type="button" class="dock-btn" data-theme-btn="light">LIGHT</button>
+      <button type="button" class="dock-btn" data-theme-btn="ascii">ASCII</button>
+      <button type="button" class="dock-btn" data-theme-btn="deathnote">DEATH NOTE</button>
+    </div>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button type="button" id="audioToggle" class="dock-btn" aria-pressed="false">AUDIO: OFF</button>
+    <button type="button" id="menuToggle" class="dock-btn dock-accent">MENU</button>
+  </div>
+
+  <!-- Fullscreen Menu Drawer (#/menu) -->
+  <aside id="menuDrawer" class="menu-drawer" hidden aria-label="Navigation menu">
+    <div class="menu-backdrop" data-close-menu></div>
+    <div class="menu-panel">
+      <div class="menu-head">
+        <span class="mono-label">NAVIGATION · 鯉</span>
+        <button type="button" id="menuClose" class="hud-btn">CLOSE [ESC]</button>
+      </div>
+      <nav class="menu-links">
+        <a href="#heroSection" class="menu-link" data-close-menu><span>01</span> 3D Stage &amp; Identity</a>
+        <a href="#koiSection" class="menu-link" data-close-menu><span>02</span> Koi Pond Simulator</a>
+        <a href="#workSection" class="menu-link" data-close-menu><span>03</span> Selected Engineering</a>
+        <a href="#labSection" class="menu-link" data-close-menu><span>04</span> Dev Note &amp; Terminal</a>
+        <a href="#contactSection" class="menu-link" data-close-menu><span>05</span> Contact &amp; Links</a>
+      </nav>
+      <div class="menu-foot">
+        <span class="mono-label">CURITIBA, BR · <span id="menuClock">--:--:--</span></span>
+        <a href="https://github.com/DanielGodriNeto" target="_blank" rel="noopener noreferrer" class="hud-btn">GITHUB ↗</a>
+      </div>
+    </div>
+  </aside>
+
+  <main id="smoothMain">
+    <!-- CHAPTER 01: HERO & 360° 3D STAGE -->
+    <section id="heroSection" class="hero-section">
+      <canvas id="webglStage" class="webgl-stage" aria-label="Interactive 3D sculpture — drag to orbit 360 degrees"></canvas>
+      <pre id="asciiOverlay" class="ascii-overlay" aria-hidden="true"></pre>
+      <div class="crt-scanline" aria-hidden="true"></div>
+
+      <div class="hero-top-copy">
+        <h1 class="hero-title">
+          <span class="reveal-line">SYSTEMS</span>
+          <span class="reveal-line">WITH <em class="serif-italic">HONEST</em></span>
+          <span class="reveal-line">LIMITS.</span>
+        </h1>
+        <p class="hero-bio">
+          Rust engines, FastAPI &amp; PostgreSQL 16 backends, and autonomous agents — measured with real benchmarks and explicit boundaries.
+        </p>
+      </div>
+
+      <!-- Tactile 3D HUD (bottom corners, unobstructed center) -->
+      <div class="hero-hud">
+        <div class="hud-left">
+          <span class="mono-label">DRAG 360° TO ORBIT · <span id="rotReadout">X:0.00 Y:0.00</span></span>
+          <div class="scroll-cue">
+            <span class="scroll-line"></span>
+            <span class="mono-label">SCROLL TO EXPLORE</span>
+          </div>
+        </div>
+        <div class="hud-controls" role="group" aria-label="3D Sculpture Controls">
+          <button type="button" id="btnExplode" class="hud-btn">EXPLODE</button>
+          <button type="button" id="btnMorph" class="hud-btn">MORPH</button>
+          <button type="button" id="btnWire" class="hud-btn">WIREFRAME</button>
+          <button type="button" id="btnZoomIn" class="hud-btn" aria-label="Zoom in">+</button>
+          <button type="button" id="btnZoomOut" class="hud-btn" aria-label="Zoom out">-</button>
+          <button type="button" id="btnReset360" class="hud-btn">RESET 360°</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VELOCITY MARQUEE -->
+    <div class="marquee-band" aria-hidden="true">
+      <div id="marqueeTrack" class="marquee-track">
+        <span>RUST · FASTAPI · POSTGRESQL 16 · WEBGL · AI AGENTS · 鯉 · SYSTEMS ENGINEERING · </span>
+        <span>RUST · FASTAPI · POSTGRESQL 16 · WEBGL · AI AGENTS · 鯉 · SYSTEMS ENGINEERING · </span>
+      </div>
+    </div>
+
+    <!-- CHAPTER 02: REAL KOI POND -->
+    <section id="koiSection" class="section koi-section">
+      <div class="section-head">
+        <div>
+          <span class="mono-label">02 / INTERACTIVE PHYSICS · 鯉</span>
+          <h2 class="section-title">Koi ASCII Pond</h2>
+        </div>
+        <p class="section-note">665-line boid &amp; fluid simulator. Click the pond to feed · Switch presets inside.</p>
+      </div>
+      <div id="koiFrameWrap" class="koi-frame-wrap">
+        <iframe src="koi-clean.html" title="Koi ASCII Simulator" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: SELECTED ENGINEERING WORK -->
+    <section id="workSection" class="section work-section">
+      <div class="section-head">
+        <div>
+          <span class="mono-label">03 / SELECTED ENGINEERING</span>
+          <h2 class="section-title">Measured Systems</h2>
+        </div>
+        <div class="layout-switcher" role="group" aria-label="Work layout">
+          <button type="button" class="ls-btn is-active" data-layout="grid">GRID</button>
+          <button type="button" class="ls-btn" data-layout="list">LIST</button>
+          <button type="button" class="ls-btn" data-layout="carousel">CAROUSEL</button>
+        </div>
+      </div>
+
+      <div id="carouselControls" class="carousel-controls" hidden>
+        <button type="button" id="carPrev" class="hud-btn">← PREV</button>
+        <button type="button" id="carNext" class="hud-btn">NEXT →</button>
+      </div>
+
+      <div id="workGrid" class="work-grid" data-layout="grid">
+        <article class="project-card" data-case="godri" data-img="assets/ecos-da-vanguarda-cover.png" tabindex="0">
+          <div class="project-media">
+            <img src="assets/ecos-da-vanguarda-cover.png" alt="Godri Browser Rust dual-engine" width="858" height="475" loading="eager" />
+          </div>
+          <div class="project-meta">
+            <div class="project-top">
+              <span class="mono-label">01 / RUST SYSTEMS</span>
+              <span class="mono-label">1,600+ TESTS</span>
+            </div>
+            <h3 class="project-title">Godri Browser</h3>
+            <p class="project-desc">Dual-engine browser (Chromium + Servo) with native UI and isolated tab sandboxing.</p>
+          </div>
+        </article>
+
+        <article class="project-card offset-col" data-case="pulsehook" data-img="assets/projects.png" tabindex="0">
+          <div class="project-media">
+            <img src="assets/projects.png" alt="PulseHook API FastAPI PostgreSQL" width="1920" height="1200" loading="eager" />
+          </div>
+          <div class="project-meta">
+            <div class="project-top">
+              <span class="mono-label">02 / BACKEND &amp; SQL</span>
+              <span class="mono-label">113.4× SPEEDUP</span>
+            </div>
+            <h3 class="project-title">PulseHook API</h3>
+            <p class="project-desc">FastAPI + PostgreSQL 16 + Nginx TLS 1.3. 92.37% coverage, 50k rows EXPLAIN ANALYZE.</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-case="minecraft" data-img="assets/proof.png" tabindex="0">
+          <div class="project-media">
+            <img src="assets/proof.png" alt="Minecraft Diamond Agent" width="1920" height="1200" loading="eager" />
+          </div>
+          <div class="project-meta">
+            <div class="project-top">
+              <span class="mono-label">03 / AI AGENT</span>
+              <span class="mono-label">71/100 RUNS</span>
+            </div>
+            <h3 class="project-title">Minecraft Diamond Agent</h3>
+            <p class="project-desc">Autonomous 14-skill bot reaching diamond from unseen spawns (Easy, 95% CI 62–80%).</p>
+          </div>
+        </article>
+
+        <article class="project-card offset-col" data-case="culling" data-img="assets/gpu-terrain.jpg" tabindex="0">
+          <div class="project-media">
+            <img src="assets/gpu-terrain.jpg" alt="Godri-Culling GPU terrain" width="1600" height="900" loading="eager" />
+          </div>
+          <div class="project-meta">
+            <div class="project-top">
+              <span class="mono-label">04 / GRAPHICS</span>
+              <span class="mono-label">GPU CULLING</span>
+            </div>
+            <h3 class="project-title">Godri-Culling</h3>
+            <p class="project-desc">GPU-driven terrain frustum &amp; occlusion culling add-on built for Sodium.</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-case="overreact" data-img="assets/hero.png" tabindex="0">
+          <div class="project-media">
+            <img src="assets/hero.png" alt="Overreact Quant Lab" width="1920" height="1200" loading="eager" />
+          </div>
+          <div class="project-meta">
+            <div class="project-top">
+              <span class="mono-label">05 / QUANT LAB</span>
+              <span class="mono-label">54 TESTS</span>
+            </div>
+            <h3 class="project-title">Overreact</h3>
+            <p class="project-desc">+1.36% avg gain across 293 simulated trades — explicit tail-risk sensitivity disclosed.</p>
+          </div>
+        </article>
+
+        <article class="project-card offset-col" data-case="jokenpo" data-img="assets/jokenpo.png" tabindex="0">
+          <div class="project-media">
+            <img src="assets/jokenpo.png" alt="Jokenpo and SQL WASM Judge" width="1800" height="1502" loading="eager" />
+          </div>
+          <div class="project-meta">
+            <div class="project-top">
+              <span class="mono-label">06 / PLAYABLE &amp; WASM</span>
+              <span class="mono-label">76.8× W1 SQL</span>
+            </div>
+            <h3 class="project-title">Jokenpô &amp; SQL WASM</h3>
+            <p class="project-desc">5 playable browser modes + 17/17 pytest &amp; 60k-row SQLite benchmark.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: INTERACTIVE LAB (DEATH NOTE + TERMINAL) -->
+    <section id="labSection" class="section lab-section">
+      <div class="section-head">
+        <div>
+          <span class="mono-label">04 / INTERACTIVE LAB</span>
+          <h2 class="section-title">Dev Note &amp; Terminal</h2>
+        </div>
+        <p class="section-note">Write an anti-pattern into the Dev Note or command the 3D stage via terminal.</p>
+      </div>
+
+      <div class="lab-grid">
+        <!-- DEATH NOTE (DEV NOTE) -->
+        <div class="lab-card deathnote-card">
+          <div class="lab-card-head">
+            <span class="mono-label">DEV NOTE · SHINIGAMI LEDGER</span>
+            <span class="mono-label">RULES: 40s JUDGMENT</span>
+          </div>
+          <pre class="ascii-portrait" aria-label="Shinigami ASCII Art">
+   .-""""-.
+  /  _  _  \
+ |  (o)(o)  |   "All unindexed queries
+ |   (__)   |    shall be struck."
+  \  '--'  /
+   '-.__.-'
+          </pre>
+          <ul id="devNoteList" class="devnote-list">
+            <li class="is-struck"><span>01. Global Mutable State</span><em>STRUCK</em></li>
+            <li class="is-struck"><span>02. Unindexed Seq Scan (50k rows)</span><em>STRUCK</em></li>
+            <li class="is-struck"><span>03. Flaky External CDN</span><em>STRUCK</em></li>
+          </ul>
+          <form id="devNoteForm" class="devnote-form">
+            <input id="devNoteInput" type="text" placeholder="Type bug or anti-pattern..." aria-label="Bug name to strike" required />
+            <button type="submit" class="hud-btn">WRITE IN DEV NOTE</button>
+          </form>
+        </div>
+
+        <!-- INTERACTIVE DEV TERMINAL -->
+        <div class="lab-card terminal-card">
+          <div class="lab-card-head">
+            <span class="mono-label">GODRI-SH · INTERACTIVE</span>
+            <span class="mono-label">TYPE "help"</span>
+          </div>
+          <div id="termOutput" class="term-output" aria-live="polite">
+            <div class="term-line">Daniel Godri Neto [v2.0] — Curitiba, BR</div>
+            <div class="term-line">Type <code>help</code>, <code>projects</code>, <code>theme ascii</code>, <code>explode</code>, or <code>open godri</code>.</div>
+          </div>
+          <form id="termForm" class="term-form">
+            <span class="term-prompt">$</span>
+            <input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="help" aria-label="Terminal command" />
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05: CONTACT & FOOTER -->
+    <footer id="contactSection" class="section contact-section">
+      <span class="mono-label">05 / NEXT STEP</span>
+      <h2 class="footer-cta">LET'S BUILD</h2>
+      <div class="footer-bar">
+        <div class="footer-links">
+          <button type="button" id="copyEmailBtn" class="hud-btn">COPY EMAIL (daniel@godri.dev)</button>
+          <a href="https://github.com/DanielGodriNeto" target="_blank" rel="noopener noreferrer" class="hud-btn">GITHUB ↗</a>
+        </div>
+        <div class="footer-meta">
+          <span class="mono-label">CURITIBA BRT · <span id="footerClock">--:--:--</span></span>
+          <button type="button" id="backToTop" class="hud-btn">TOP ↑</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- CASE STUDY MODAL (#/case/<slug>) -->
+  <div id="caseModal" class="case-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+    <div class="case-backdrop" data-close-modal></div>
+    <div class="case-dialog">
+      <div class="case-head">
+        <span id="cmTag" class="mono-label">CASE STUDY</span>
+        <button type="button" id="cmClose" class="hud-btn">CLOSE [BACK / ESC]</button>
+      </div>
+      <div class="case-body">
+        <div class="case-media-wrap">
+          <img id="cmImg" src="assets/ecos-da-vanguarda-cover.png" alt="" width="1600" height="900" />
+        </div>
+        <h2 id="cmTitle" class="case-title">Project Title</h2>
+        <p id="cmSummary" class="case-summary"></p>
+        <div id="cmLimits" class="case-limits"></div>
+        <div class="case-demo-box">
+          <div class="mono-label">INTERACTIVE PLAYGROUND</div>
+          <div id="cmDemo" class="cm-demo"></div>
+        </div>
+        <div class="case-actions">
+          <a id="cmRepo" href="https://github.com/DanielGodriNeto" target="_blank" rel="noopener noreferrer" class="hud-btn">VIEW REPOSITORY ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="webgl-stage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
