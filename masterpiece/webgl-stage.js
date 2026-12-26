@@ -34,7 +34,13 @@
   } catch (_) {}
 
   const rootGroup = new THREE.Group();
-  rootGroup.position.x = window.innerWidth > 900 ? 1.65 : 0;
+  function syncRootLayout() {
+    const mobile = window.innerWidth <= 900;
+    rootGroup.position.x = mobile ? 0 : 1.25;
+    rootGroup.position.y = mobile ? -0.55 : 0;
+    rootGroup.scale.setScalar(mobile ? 0.72 : 1.0);
+  }
+  syncRootLayout();
   scene.add(rootGroup);
 
   const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);

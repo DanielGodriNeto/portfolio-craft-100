@@ -1,23 +1,25 @@
 # Parecer — Juiz 08 (Benchmark: Dennis Snellenberg)
 
-**Nota:** 7.2 / 10.0
-**Veredito:** REPROVADO (< 7.5)
+## Round 2 (Reavaliação Pós-Correções)
 
-## Diagnóstico Comparativo vs. `08-dennissnellenberg.md`
-Enquanto `dennissnellenberg.com` entrega respiro editorial rigoroso, zero colisão de chrome, easing unificado (`cubic-bezier(.7, 0, .3, 1)` em `0.3s / 0.5s / 0.7s / 0.9s`), preview flutuante com inércia e alvos táteis magnéticos (`48px`), o `masterpiece` apresenta colisão visível de UI fixa sobre conteúdo em `1440px`, quebras de ritmo na Work List e animações em `app.js` sem normalização nem coreografia GSAP.
+**Nota:** 8.3 / 10.0 (Round 1: 7.2)
+**Veredito:** RESSALVAS (7.5–8.9)
 
----
+### O que evoluiu no Round 2
+- **Tipografia e composição do Hero (`01-hero-dark.png`, `03-hero-ascii.png`):** O self-hosting de `Space Grotesk`, `Newsreader` itálico e `IBM Plex Mono` elevou o contraste editorial; deslocar a escultura para a direita (`x=1.85`) liberou a leitura do título no desktop e o `#asciiCanvas` em full-viewport ficou nítido.
+- **Work Grid & Gutter (`06-work-grid.png`, `07-work-list.png`):** O gutter direito (`110px`) resolveu a colisão da `.chapter-rail` com `"Minecraft Diamond Agent"`. O grid sem bordas com offset de `72px` e plates SVG próprios ganhou peso editorial, e a lista ganhou divisores consistentes por linha + dim (`opacity: 0.34`) nas linhas não focadas.
+- **Marquee & Stagger (`app.js`):** O marquee agora calcula `scrollWidth / 2` com boost de velocidade do Lenis (sem salto em `-1200px`), e `.reveal-line` entrou em stagger via GSAP.
 
-## Top 3 Upgrades Obrigatórios (Visual / Motion / Interação)
+### Pendências para bater `dennissnellenberg.com` (APROVADO >= 9.0)
 
-1. **Eliminar colisões de chrome fixo e corrigir a geometria da Work List (`07-work-list.png`, `09-terminal-footer.png`, `styles.css`)**
-   - **Problema observado:** A `.chapter-rail` (`position: fixed; right: 20px`) invade o título `"Minecraft Diamond Agent"` na Work List e encosta na borda direita do card do terminal em `#labSection`. Além disso, em `[data-layout="list"]`, os cards mantêm fundo sólido (`--surface`) com divisores ausentes entre os pares `02/03` e `04/05` e espaçamento irregular.
-   - **Upgrade:** Reservar padding lateral seguro nas seções (`padding-right: clamp(28px, 8vw, 120px)`) ou ocultar/recolher a `.chapter-rail` fora da margem de `1360px`; na lista (`[data-layout="list"]`), usar fundo transparente, `border-top: 1px solid var(--border)` uniforme em cada linha + `border-bottom` no `:last-child`, colunas fixas (`index/tag`, `título`, `métrica`) e shift horizontal no hover (`title` desloca à esquerda, `métrica` à direita, linhas não-hovered reduzem opacidade).
+1. **Contraste no Hero Mobile `390px` e colisão da `.chapter-rail` no Hero (`10-mobile-390.png`, `01-hero-dark.png`, `03-hero-ascii.png`)**
+   - **Problema:** Em `390px`, o brilho especular do nó 3D passa exatamente atrás de `"HONEST"` e da `.hero-bio`, derrubando a legibilidade, enquanto `.brand-mark` e `.status-pill` quebram em duas linhas apertadas. No desktop, `.chapter-rail` (`01 HERO .. 05 CONTACT`) ainda sobrepõe os octaedros/ASCII do estágio 3D.
+   - **Fix:** Aplicar scrim radial sutil atrás de `.hero-top-copy` ou afastar/reduzir a escala da escultura em `max-width: 640px`, simplificar `.status-pill` no mobile (1 linha compacta) e ocultar ou recolher `.chapter-rail` durante `#heroSection`.
 
-2. **Substituir o preview flutuante ingênuo e o marquee com salto por motion com inércia (`app.js`)**
-   - **Problema observado:** Em `app.js` (linhas 135–141), `#listPreview` troca `img.src` a cada `mousemove` e aplica `left = e.clientX + 20` / `top = e.clientY - 20` sem interpolação, gerando snap instantâneo e possível flicker de troca de imagem. O marquee (linhas 36–43) usa `mx -= 0.6` e reseta em `mx < -1200` fixo, causando velocidade dependente de Hz do monitor e salto visível no wrap.
-   - **Upgrade:** Empilhar os 6 thumbnails dentro de um container `#listPreview` com `overflow: hidden` e animar posição (`gsap.quickTo` para `x`/`y` com `ease: "power3"`) + transição vertical do reel (`translateY(-idx * 100%)` em `0.5s cubic-bezier(.7, 0, .3, 1)`), acompanhado de cursor pill magnético `"VIEW"`. No marquee, usar `gsap.to` / loop baseado em `deltaTime` e largura real (`track.firstElementChild.offsetWidth`) para wrap imperceptível.
+2. **Work List Preview ainda sem inércia e sem pill `"VIEW"` (`app.js` linhas 163–168)**
+   - **Problema:** `#listPreview` continua trocando `img.src` a cada `mousemove` e posicionando `left`/`top` direto via `clientX/Y` sem interpolação, além da linha `01` não ter `border-top` na lista (`07-work-list.png`) e faltar deslocamento horizontal no hover.
+   - **Fix:** Usar `gsap.quickTo` para `x`/`y` com inércia suave, reel vertical com os 6 thumbnails empilhados (`translateY` em `cubic-bezier(.7, 0, .3, 1)`), cursor pill `"VIEW"`, e `border-top` em `.project-card:first-child`.
 
-3. **Unificar sistema de easing, botões magnéticos e coreografia de entrada (`app.js`, `styles.css`)**
-   - **Problema observado:** O projeto carrega `gsap.min.js` + `ScrollTrigger` + `Lenis`, mas usa GSAP em apenas 1 tween (`#koiFrameWrap` `scale 0.94 -> 1`). O preloader roda em `setInterval` linear (`+12` a cada `45ms`), o `styles.css` mistura `cubic-bezier(0.16, 1, 0.3, 1)` e `cubic-bezier(0.76, 0, 0.2, 1)`, e `.hud-btn` / `.dock-btn` / CTA do footer têm hover estático sem atração magnética.
-   - **Upgrade:** Adotar uma curva mestra consistente (como `cubic-bezier(0.7, 0, 0.3, 1)` em camadas `0.3s / 0.5s / 0.7s / 0.9s`), acelerar o ritmo do preloader antes do reveal coordenado das linhas de `.hero-title` (`stagger`), e aplicar micro-pull magnético (máx. `6–10px` via `gsap.quickTo`) nos botões da HUD, dock e CTA `"LET'S BUILD"`.
+3. **Pull magnético, easing unificado e aspect-ratio no `#caseModal` (`08-case-modal-demo.png`, `styles.css`, `app.js`)**
+   - **Problema:** Os botões `.hud-btn`, `.dock-btn` e CTAs não têm atração magnética; o CSS ainda mistura `ease-out-expo` (`0.16, 1, 0.3, 1`), `ease-curtain` (`0.76, 0, 0.2, 1`) e `power2/3/4.out` no GSAP; e em `08-case-modal-demo.png`, o plate SVG dentro de `.case-media-wrap` (`16:9`) fica com faixas vazias nas laterais.
+   - **Fix:** Padronizar a curva mestra (`cubic-bezier(.7, 0, .3, 1)`), adicionar micro-pull magnético (`6–8px`) nos controles interativos e ajustar `.case-media-wrap` para casar com o `viewBox` dos plates SVG (`object-fit: contain` com fundo integrado ou `aspect-ratio` compatível).

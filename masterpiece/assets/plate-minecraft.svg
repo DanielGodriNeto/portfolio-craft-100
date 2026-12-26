@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#0d0f14"/>
+  <rect x="80" y="80" width="1440" height="840" rx="24" fill="#13161f" stroke="#262b38" stroke-width="2"/>
+  <text x="140" y="165" fill="#ff4d00" font-family="monospace" font-size="24" letter-spacing="4">03 / AUTONOMOUS STATE-MACHINE AGENT</text>
+  <text x="140" y="245" fill="#f0f1fa" font-family="sans-serif" font-size="68" font-weight="700">Minecraft Diamond Agent</text>
+  <rect x="140" y="330" width="420" height="200" rx="16" fill="#1a1e2a" stroke="#ff4d00" stroke-width="2"/>
+  <text x="180" y="400" fill="#9aa0b4" font-family="monospace" font-size="20">UNSEEN SPAWNS</text>
+  <text x="180" y="475" fill="#ff4d00" font-family="monospace" font-size="56" font-weight="700">71 / 100</text>
+  <rect x="590" y="330" width="420" height="200" rx="16" fill="#1a1e2a" stroke="#2e3547" stroke-width="2"/>
+  <text x="630" y="400" fill="#9aa0b4" font-family="monospace" font-size="20">95% CONFIDENCE</text>
+  <text x="630" y="475" fill="#f0f1fa" font-family="monospace" font-size="48" font-weight="700">62% – 80%</text>
+  <rect x="1040" y="330" width="420" height="200" rx="16" fill="#1a1e2a" stroke="#2e3547" stroke-width="2"/>
+  <text x="1080" y="400" fill="#9aa0b4" font-family="monospace" font-size="20">SKILL PIPELINE</text>
+  <text x="1080" y="475" fill="#f0f1fa" font-family="monospace" font-size="48" font-weight="700">14 SKILLS</text>
+  <rect x="140" y="610" width="1320" height="220" rx="16" fill="#0f1219" stroke="#262b38" stroke-width="2"/>
+  <text x="180" y="685" fill="#9aa0b4" font-family="monospace" font-size="22">EXPLICIT EVALUATION BOUNDARY</text>
+  <text x="180" y="765" fill="#f0f1fa" font-family="monospace" font-size="32">Easy difficulty · 1 base world · Zero-shot unseen spawn coordinates</text>
+</svg>

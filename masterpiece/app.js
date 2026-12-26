@@ -257,7 +257,7 @@
     minecraft: {
       tag: '03 / AI AGENT',
       title: 'Minecraft Diamond Agent',
-      img: 'assets/projects.png',
+      img: 'assets/plate-minecraft.svg',
       summary: 'Autonomous 14-skill state-machine agent navigating unseen spawns to mine diamond.',
       limits: 'Measured: 71/100 runs with diamond (Easy, 1 base world, 95% CI 62–80%).',
       repo: 'https://github.com/DanielGodriNeto',

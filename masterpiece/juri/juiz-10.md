@@ -1,34 +1,23 @@
 # Juiz 10 — Veredito do Tribunal (Benchmark: Aristide Benoist)
 
-- **Alvo avaliado:** `masterpiece/` (`qa/01-hero-dark.png`, `qa/04-hero-deathnote.png`, `qa/10-mobile-390.png`, `index.html`, `styles.css`, `app.js`, `webgl-stage.js`)
+## Round 2 — Reavaliação
+- **Alvo avaliado:** `masterpiece/` (`qa/01-hero-dark.png`, `qa/03-hero-ascii.png`, `qa/06-work-grid.png`, `qa/08-case-modal-demo.png`, `qa/10-mobile-390.png`, `app.js`, `webgl-stage.js`)
 - **Referência literal:** `reverse-engineering/10-aristidebenoist.md` (`aristidebenoist.com`)
-- **Nota:** **6.4 / 10.0**
-- **Veredito:** **REPROVADO** (< 7.5)
+- **Nota:** **8.2 / 10.0** (Round 1: 6.4)
+- **Veredito:** **RESSALVAS** (7.5–8.9)
+
+### O que evoluiu de fato no Round 2
+- **Separação espacial no desktop (`01-hero-dark.png`):** O deslocamento do `rootGroup` para `x = 1.65` liberou o espaço negativo atrás de `SYSTEMS WITH HONEST LIMITS.` e `.hero-bio`, restaurando contraste real.
+- **Tipografia & Plates (`01-hero-dark.png`, `06-work-grid.png`, `08-case-modal-demo.png`):** Fontes locais (`Space Grotesk`, `Newsreader italic`, `IBM Plex Mono`) elevam o peso editorial; os SVG plates de `Godri Browser` e `PulseHook API` + o modal compacto (`88vh`) e o `#asciiCanvas` full-viewport (`03-hero-ascii.png`) são executados com rigor técnico.
+- **Dock mobile (`10-mobile-390.png`):** A barra inferior agora exibe todos os controles de `DARK` até `MENU` sem corte horizontal, e `app.js` ganhou entrada escalonada em `power4.out` + marquee acoplado à velocidade do Lenis.
+
+### Pendências que impedem >= 9.0 (APROVADO)
+1. **Colisão especular no mobile `390px` (`10-mobile-390.png`):** Com `rootGroup.position.x = 0` abaixo de `900px`, o brilho especular branco do `TorusKnotGeometry` continua atravessando `.hero-bio` (`PostgreSQL 16`, `autonomous agents`) e o readout `DRAG 360°`, enquanto `.brand-mark` e `.status-pill` seguem quebrando em 2 linhas no topo.
+2. **Conflito da `.chapter-rail` com a cena 3D/ASCII (`01-hero-dark.png`, `03-hero-ascii.png`):** Shards laranja/dourados interceptam `05 CONTACT` no modo dark, e glifos verdes do `#asciiCanvas` cruzam `01 HERO`–`04 LAB` no modo ASCII.
+3. **Polimento final rumo ao padrão Aristide (`06-work-grid.png`):** O 3º card ainda usa captura rasterizada com ruído visual contrastando com os SVG plates dos 2 primeiros, e a densidade de pílulas `999px` (`.hud-controls`, `.status-pill`, `.glass-dock`) ainda pesa mais que a geometria flat de referência.
 
 ---
 
-## Diagnóstico Comparativo (Evidências Reais)
-
-1. **Colisão espacial e perda de legibilidade na 1ª dobra (`01-hero-dark.png`, `04-hero-deathnote.png`, `10-mobile-390.png`):**
-   - Enquanto `aristidebenoist.com` preserva ~75–80% de espaço negativo escuro ancorando micro-tipografia (`10–12px`) nos 4 cantos e deslocando a área visual para o quadrante direito (`x≈680..1440`), `masterpiece/` centraliza o `TorusKnotGeometry` (`webgl-stage.js`) exatamente atrás do bloco `.hero-top-copy`.
-   - O reflexo especular branco do material padrão (`metalness: 0.72, roughness: 0.22`) atravessa diretamente `WITH HONEST`, `LIMITS.` e `.hero-bio` (`--ink-muted: #9aa0b4`), tornando trechos como `PostgreSQL 16`, `measured` e `boundaries` quase ilegíveis tanto no desktop quanto no mobile (`10-mobile-390.png`).
-2. **Quebra real de navegação no mobile 390px (`10-mobile-390.png`):**
-   - Em `390px`, `.glass-dock` (`overflow-x: auto`) corta o botão `AUDIO: OFF` para `AUDI` e empurra o botão primário `MENU` para fora da viewport.
-   - No topo, `.brand-mark` (`DANIEL GODRI / NETO`) e `.status-pill` (`PUCPR · CS · OPEN / TO WORK`) quebram em duas linhas apertadas, e os 6 botões em pílula de `.hud-controls` se empilham sobre a malha 3D.
-3. **Ausência de coreografia de entrada, poluição de pílulas e fontes não carregadas:**
-   - `index.html` não importa `Inter`, `Newsreader` nem `IBM Plex Mono`, fazendo `--font-sans`/`--font-serif`/`--font-mono` caírem nos fallbacks do sistema.
-   - `styles.css` define `--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1)`, mas `.reveal-line` não tem animação alguma em `app.js` após o preloader `[000]`–`[100]`, e `cycleMorph()` (`webgl-stage.js`) troca a geometria por corte seco sem interpolação.
-   - Visualmente, 10+ pílulas `border-radius: 999px` com `backdrop-filter: blur(...)` competem na 1ª dobra, em contraste direto com a estética flat/editorial de Aristide (`radii: —`, `shadows: —`, contraste tipográfico >30:1). Além disso, `04-hero-deathnote.png` apenas altera variáveis de cor (`#12100e` / `#c81d25`) mantendo exatamente a mesma escultura plástica.
-
----
-
-## Top 3 Upgrades Concretos (Visual / Motion / Interação) para Superar `aristidebenoist.com`
-
-1. **Separar o palco 3D da tipografia e eliminar a colisão + quebra mobile:**
-   - Deslocar o `rootGroup` / câmera em `webgl-stage.js` para o quadrante direito no desktop (`x ≈ +1.6` com fade radial escuro atrás de `.hero-top-copy`) e reduzir escala/luminância especular no mobile (`max-width: 900px`), garantindo contraste >= 7:1 em toda `.hero-bio`.
-   - Substituir a `.glass-dock` com scroll horizontal por uma barra responsiva de 2 níveis ou menu compacto sem clipping em `390px` (garantindo `MENU` e `AUDIO` 100% visíveis sem corte), e remover o excesso de pílulas `999px` nos `.hud-controls` em favor de índices técnicos flat estilo instrumento (`0px–2px` radius, hairlines `1px`) inspirados na contenção de Aristide.
-2. **Coreografia unificada `out-expo` (`1600ms`) + morphing contínuo na cena WebGL:**
-   - Em `app.js`, acoplar a saída do `#preloader` a uma timeline GSAP com `cubic-bezier(0.16, 1, 0.3, 1)` (`1.2s–1.6s`): reveal mascarado linha-a-linha em `.reveal-line` (stagger `~45ms`), entrada simultânea dos 4 cantos (`.top-bar`, `.hero-hud`, `.chapter-rail`) e push sutil de câmera (`z: 8.6 -> 7.2`).
-   - Em `webgl-stage.js`, substituir a troca seca de `coreMesh.geometry` em `cycleMorph()` por transição física (escala + rotação amortecida + shader/fresnel customizado no lugar do `MeshStandardMaterial` plástico padrão) e tornar o `DEATH NOTE` distinto em iluminação/geometria, não só em cor CSS.
-3. **Carregar tipografia intencional real e elevar o contraste editorial:**
-   - Carregar explicitamente as fontes declaradas (ou uma display condensada/editorial de alto impacto + mono técnica via `@font-face` local) no `<head>` de `index.html`, eliminando o fallback de sistema e criando tensão real entre display hero e micro-metadados `10–12px` nos cantos.
+## Histórico — Round 1
+- **Nota:** **6.4 / 10.0** — **REPROVADO** (< 7.5)
+- **Resumo:** Colisão central do torus com a tipografia no desktop e mobile, corte de `AUDIO: OFF`/`MENU` no dock em `390px`, fontes declaradas sem importação, e ausência de coreografia de entrada após o preloader.
