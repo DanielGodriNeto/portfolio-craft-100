@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neo-tokyo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Godri Neto — Systems, AI &amp; Playable Software</title>
+  <meta name="description" content="Portfolio of Daniel Godri Neto. Systems in Rust, Python AI agents, SQL benchmarks and interactive web craft." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <canvas id="neoKoiCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a href="#top" class="brand">
+      <span class="brand-kanji" aria-hidden="true">鯉</span>
+      <span>GODRI <span class="muted">// 01</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#proof">Proof</a>
+      <a href="#lab">Lab</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" title="Toggle Neo-Tokyo / Matrix (M)">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="themeLabel">NEO-TOKYO</span>
+        <kbd>M</kbd>
+      </button>
+      <span class="status-pill">CURITIBA · AVAILABLE</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-kicker">
+        <span class="kanji-tag">鯉 · 構造 · 実行</span>
+        <span class="mono-tag">PUCPR CS · SYSTEMS &amp; AI</span>
+      </div>
+
+      <h1 class="hero-title" id="heroDecode" data-text="DANIEL GODRI NETO — SYSTEMS, AI &amp; PLAYABLE SOFTWARE.">
+        DANIEL GODRI NETO — SYSTEMS, AI &amp; PLAYABLE SOFTWARE.
+      </h1>
+
+      <p class="hero-sub">
+        I build fast engines in Rust, reproducible AI &amp; SQL benchmarks, and tactile web interfaces — always shipped with measured limits.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary">Explore Selected Work <span aria-hidden="true">→</span></a>
+        <a href="#lab" class="btn btn-ghost">Open Neo-Koi Lab</a>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>SCROLL TO INSPECT</span>
+        <span class="cue-line"></span>
+      </div>
+    </section>
+
+    <section id="proof" class="section">
+      <div class="section-head">
+        <span class="section-index">01 // MEASURED PROOF</span>
+        <h2>Numbers with explicit limits</h2>
+      </div>
+
+      <div class="proof-grid">
+        <article class="proof-card spotlight">
+          <div class="proof-num" data-count="71" data-suffix="/100">71/100</div>
+          <h3>Minecraft Diamond Agent</h3>
+          <p>Runs reaching diamond from unseen starts. Easy difficulty, one base world, 95% CI 62–80%.</p>
+        </article>
+
+        <article class="proof-card spotlight">
+          <div class="proof-num" data-count="113.4" data-decimals="1" data-suffix="×">113.4×</div>
+          <h3>PulseHook API</h3>
+          <p>Query speedup on 50k rows via PostgreSQL 16 CTEs &amp; indexes. Measured with EXPLAIN ANALYZE.</p>
+        </article>
+
+        <article class="proof-card spotlight">
+          <div class="proof-num" data-count="76.8" data-decimals="1" data-suffix="×">76.8×</div>
+          <h3>SQL Benchmark Vault</h3>
+          <p>60k-row SQLite :memory: synthetic benchmark (W1) &amp; 17/17 pytest passing.</p>
+        </article>
+
+        <article class="proof-card spotlight">
+          <div class="proof-num" data-count="1.90" data-decimals="2" data-suffix="×">1.90×</div>
+          <h3>Playwright POM Lab</h3>
+          <p>4-worker parallel speedup over 1 worker across 8 strict TypeScript specs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="section-head">
+        <span class="section-index">02 // SELECTED WORK</span>
+        <h2>Engineered systems &amp; interactive craft</h2>
+      </div>
+
+      <div class="bento-grid">
+        <a class="work-card work-card--wide spotlight" href="https://github.com/DanielGodriNeto/godri" target="_blank" rel="noreferrer">
+          <div class="work-visual work-visual--browser" aria-hidden="true">
+            <div class="mini-bar"><span></span><span></span><span></span></div>
+            <div class="mini-grid">
+              <div class="mini-pulse">RUST · SERVO · CHROMIUM</div>
+            </div>
+          </div>
+          <div class="work-body">
+            <div class="work-meta"><span>01 · RUST</span><span>2026</span></div>
+            <h3>Godri Browser</h3>
+            <p>Native desktop browser in Rust with dual-engine architecture, vector chrome and 1,600+ automated tests.</p>
+          </div>
+        </a>
+
+        <a class="work-card spotlight" href="https://github.com/DanielGodriNeto/pulsehook-api" target="_blank" rel="noreferrer">
+          <div class="work-body">
+            <div class="work-meta"><span>02 · FASTAPI + PG16</span><span>92.37% COV</span></div>
+            <h3>PulseHook API</h3>
+            <p>Webhook ingestion behind Nginx TLS 1.3, Alembic migrations, CTE analytics and AWS OIDC.</p>
+          </div>
+        </a>
+
+        <a class="work-card spotlight" href="https://github.com/DanielGodriNeto/minecraft-agent" target="_blank" rel="noreferrer">
+          <div class="work-body">
+            <div class="work-meta"><span>03 · AI AGENT</span><span>14 SKILLS</span></div>
+            <h3>Minecraft Diamond Agent</h3>
+            <p>Autonomous bot with A/B evaluation harness and 71/100 success rate from unseen spawns.</p>
+          </div>
+        </a>
+
+        <a class="work-card spotlight" href="https://github.com/DanielGodriNeto/overreact" target="_blank" rel="noreferrer">
+          <div class="work-body">
+            <div class="work-meta"><span>04 · QUANT LAB</span><span>54 TESTS</span></div>
+            <h3>Overreact</h3>
+            <p>Pre-registered trading-hypothesis lab with Bonferroni correction and daily bootstrap.</p>
+          </div>
+        </a>
+
+        <a class="work-card spotlight" href="https://github.com/DanielGodriNeto/Godri-Culling" target="_blank" rel="noreferrer">
+          <div class="work-body">
+            <div class="work-meta"><span>05 · GRAPHICS</span><span>SODIUM</span></div>
+            <h3>Godri-Culling</h3>
+            <p>GPU-driven terrain culling add-on for Sodium focused on frame-time stability.</p>
+          </div>
+        </a>
+
+        <a class="work-card work-card--wide spotlight" href="https://github.com/DanielGodriNeto/HackerRank-SQL-Basic" target="_blank" rel="noreferrer">
+          <div class="work-body">
+            <div class="work-meta"><span>06 · WASM + SQLITE</span><span>17/17 PYTEST</span></div>
+            <h3>HackerRank SQL &amp; WASM Judge</h3>
+            <p>Zero-leak SQL study vault with 60k-row synthetic benchmark and in-browser sql.js WASM judge.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="lab" class="section">
+      <div class="section-head">
+        <span class="section-index">03 // NEO-KOI INTERACTIVE LAB</span>
+        <h2>Play with the engine</h2>
+      </div>
+
+      <div class="lab-shell spotlight">
+        <div class="lab-controls">
+          <div class="lab-group">
+            <span class="lab-label">Quick commands:</span>
+            <button type="button" class="chip" data-cmd="help">help</button>
+            <button type="button" class="chip" data-cmd="stack">stack</button>
+            <button type="button" class="chip" data-cmd="projects">projects</button>
+            <button type="button" class="chip" data-cmd="koi">koi</button>
+            <button type="button" class="chip" data-cmd="matrix">matrix</button>
+            <button type="button" class="chip" data-cmd="clear">clear</button>
+          </div>
+          <div class="lab-group">
+            <label class="lab-label" for="koiCount">Koi count: <strong id="koiCountVal">5</strong></label>
+            <input id="koiCount" type="range" min="1" max="10" value="5" />
+          </div>
+        </div>
+
+        <div class="terminal" id="terminalBox">
+          <div class="terminal-output" id="terminalOutput" aria-live="polite">
+            <div class="term-line"><span class="term-accent">neo-koi@curitiba:~$</span> system ready. Type <code>help</code> or click a command chip.</div>
+          </div>
+          <form class="terminal-form" id="terminalForm">
+            <label for="terminalInput" class="term-accent">neo-koi@curitiba:~$</label>
+            <input id="terminalInput" type="text" autocomplete="off" spellcheck="false" placeholder="type help, stack, koi, matrix..." />
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer">
+    <div class="footer-left">
+      <span class="brand-kanji" aria-hidden="true">鯉</span>
+      <span>Daniel Godri Neto · Curitiba, BR · 2026</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/DanielGodriNeto" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/danielgodrineto/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="mailto:godrineto@gmail.com">godrineto@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
