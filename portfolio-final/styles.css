@@ -91,6 +91,15 @@ html, body {
 }
 
 /* Ambient Halos */
+@keyframes ambientDrift1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(48px, 12px, 0) scale(1.02); }
+}
+@keyframes ambientDrift2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-24px, -14px, 0) scale(1.015); }
+}
+
 .ambient { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
 .ambient__b1 {
   position: absolute;
@@ -101,6 +110,7 @@ html, body {
   border-radius: 50%;
   background-image: radial-gradient(closest-side, var(--blob) 0%, rgba(255,255,255,0.45) 45%, transparent 100%);
   opacity: 0.85;
+  animation: ambientDrift1 14s var(--ease) infinite;
 }
 .ambient__b2 {
   position: absolute;
@@ -111,6 +121,7 @@ html, body {
   border-radius: 50%;
   background-image: radial-gradient(closest-side, var(--blob2) 0%, rgba(241,241,238,0.35) 48%, transparent 100%);
   opacity: 0.8;
+  animation: ambientDrift2 16s var(--ease) infinite;
 }
 
 /* Topbar */
@@ -474,6 +485,10 @@ html.is-intro .feature-image-crop {
   .case-split, .case-chapters, .more-grid, .about-cols { grid-template-columns: 1fr; }
   .feature-tile, .feature-motion { width: 78vw; flex: 0 0 78vw; height: 420px; }
   .mt-name { display: none; }
+}
+
+@media (max-width: 640px) {
+  .follow__inner, .matrix-toggle { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
