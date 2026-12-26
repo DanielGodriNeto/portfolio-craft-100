@@ -1,19 +1,16 @@
 # projeto-graph — portfolio-craft-100
 
 ## Objetivo
-Criar uma baseline empírica de 100+ portfólios reais, formalizar o checklist "Caixa de Relógio Fino", auditar o portfólio antigo (`Resume-Portifolio-Vagas`), medir 30 portfólios ultra-flashy recentes (`last30days`) e empacotar o processo na skill `portfolio-craft-audit`.
+Criar uma baseline empírica de 100+ portfólios reais, formalizar o checklist "Caixa de Relógio Fino", auditar o portfólio antigo (`Resume-Portifolio-Vagas`), medir 30 portfólios ultra-flashy recentes (`last30days`), empacotar a skill `portfolio-craft-audit` e construir o mockup `NEO-KOI` v1.
 
 ## Arquitetura
-- `tools/inspect_site.py` — extrator básico (word count, `border-radius`, paleta, fontes).
-- `tools/measure_deep.py` — extrator profundo (`load_ms`, `html_kb`/`css_kb`, `canvas`/`svg`/`video`, `@keyframes`, `backdrop-filter`, `mix-blend-mode`, `clip-path`, `transform_3d`).
-- `pesquisa/lote-01..10.md` — 100 fichas padronizadas (#001–#100).
-- `pesquisa/last30days-raw.txt` — descobertas do motor `last30days`.
-- `pesquisa/lote-11-flashy-30d.md` & `lote-12-sabor-extra.md` — 30 portfólios ultra-flashy (#101–#130) medidos com `measure_deep.py`.
-- `MEGA-GUIA-PORTFOLIO-ELITE.md` — síntese executiva, baseline, teoria e checklist.
-- `SABOR-E-EXTRA-110.md` — anatomia do "sabor" + 5 arquétipos de elite.
-- `auditoria/auditoria-antigo-raw.md` + `auditoria/CRITICA-PORTFOLIO-ANTIGO.md` — raio-X bruto + crítica comparativa (9/19 — 47%).
-- `skill/SKILL.md` — skill `portfolio-craft-audit` (instalada em `~/.agents/skills/portfolio-craft-audit/SKILL.md`).
+- `tools/inspect_site.py` & `tools/measure_deep.py` — extratores quantitativos.
+- `pesquisa/lote-01..12.md` — 130 portfólios dissecados e medidos.
+- `MEGA-GUIA-PORTFOLIO-ELITE.md` & `SABOR-E-EXTRA-110.md` — síntese, teoria e 5 arquétipos.
+- `auditoria/` — raio-X bruto + crítica comparativa do portfólio antigo (9/19 — 47%).
+- `mockup-v1/` — mockup funcional `NEO-KOI` (HTML/CSS/JS + `AUDIT-MOCKUP-V1.md`).
+- `skill/SKILL.md` — skill `portfolio-craft-audit`.
 
 ## Estado atual
 - Concluído e publicado em `https://github.com/DanielGodriNeto/portfolio-craft-100`.
-- Próximo passo: usuário escolher qual dos 5 arquétipos de "Sabor" quer para o novo portfólio flashy.
+- Mockup v1 verificado no navegador (desktop + mobile + temas + terminal) com 0 erros.
