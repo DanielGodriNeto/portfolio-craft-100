@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANCATO // SHINJUKU-OS v3.1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="shinjuku-canvas" aria-hidden="true"></canvas>
+  <div class="crt-scanlines" aria-hidden="true"></div>
+  <div class="crt-vignette" aria-hidden="true"></div>
+
+  <!-- Boot Sequence Overlay -->
+  <div id="boot-screen" class="boot-screen" role="status" aria-live="polite">
+    <div class="boot-box">
+      <div class="boot-header">SHINJUKU-OS // KERNEL 5.15.0-CYBER</div>
+      <pre id="boot-log" class="boot-log"></pre>
+      <div class="boot-progress"><div id="boot-bar" class="boot-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- OS Shell -->
+  <div id="os-shell" class="os-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="status-dot"></span>
+        <span class="brand">SHINJUKU-OS</span>
+        <span class="divider">//</span>
+        <span class="node-id">NODE: DANIEL_MANCATO</span>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-sound" class="sys-btn" type="button" aria-pressed="false">SOUND: OFF</button>
+        <button id="btn-matrix" class="sys-btn" type="button">MATRIX: ON</button>
+        <span id="sys-clock" class="sys-clock">00:00:00</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left: Cartridges -->
+      <aside class="panel panel-cartridges" aria-label="Cartuchos de Projetos">
+        <div class="panel-title">
+          <span>CARTRIDGES [06]</span>
+          <span class="tag-neon">INSERT_SLOT</span>
+        </div>
+        <div id="cartridge-list" class="cartridge-list"></div>
+      </aside>
+
+      <!-- Center: Active CRT Viewport -->
+      <section class="panel panel-viewport" aria-label="Monitor CRT Ativo">
+        <div class="panel-title">
+          <span id="viewport-title">CRT_MONITOR // STANDBY</span>
+          <span id="viewport-metric" class="tag-red">SYS_READY</span>
+        </div>
+        <div id="viewport-body" class="viewport-body">
+          <div class="empty-state">
+            <p class="ascii-koi">
+   ><(((º>   SHINJUKU-OS READY
+            </p>
+            <p>Selecione um cartucho à esquerda ou digite <code>help</code> no terminal.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Real Interactive Terminal -->
+      <section class="panel panel-terminal" aria-label="Terminal Interativo">
+        <div class="panel-title">
+          <span>TTY0 // BASH</span>
+          <span class="tag-neon">LIVE</span>
+        </div>
+        <div id="term-output" class="term-output"></div>
+        <form id="term-form" class="term-form" autocomplete="off">
+          <span class="prompt">mancato@shinjuku:~$</span>
+          <input id="term-input" class="term-input" type="text" spellcheck="false" placeholder="help | ls | open <proj> | koi | matrix | clear" />
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="scene3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
