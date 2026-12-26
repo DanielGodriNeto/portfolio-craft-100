@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neo-tokyo" class="is-loading">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Godri Neto — SHINJUKU-KOI // SYSTEMS</title>
+  <meta name="description" content="Creative systems portfolio of Daniel Godri Neto. Rust, AI agents, SQL benchmarks and interactive Neo-Koi craft." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Preloader 000 -> 100 with Hanko Seal -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-top"><span>SHINJUKU-KOI // 03</span><span>CURITIBA · BR</span></div>
+    <div class="preloader-center">
+      <div class="hanko-seal">鯉</div>
+      <div class="preloader-bar"><span id="preloaderBar"></span></div>
+    </div>
+    <div class="preloader-bottom"><span class="preloader-count" id="preloaderCount">000</span><span>CLICK POND TO FEED KOI</span></div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-pill" id="cursorPill" aria-hidden="true">[INSPECT]</div>
+
+  <!-- Custom Scrollbar Track (Right) -->
+  <aside class="custom-rail" aria-hidden="true">
+    <span class="rail-dot is-active" data-sec="0">01</span>
+    <span class="rail-dot" data-sec="1">02</span>
+    <span class="rail-dot" data-sec="2">03</span>
+    <span class="rail-dot" data-sec="3">04</span>
+    <div class="rail-track"><div class="rail-thumb" id="railThumb"></div></div>
+  </aside>
+
+  <!-- Ambient Layers -->
+  <div class="crt-scanlines" id="crtLayer" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <canvas id="koiAsciiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Glassmorphic Dock -->
+  <header class="dock-wrap">
+    <div class="dock-side dock-left">
+      <span class="dock-hanko" aria-hidden="true">鯉</span>
+      <span id="liveClock">BRT 00:00:00</span>
+    </div>
+    <nav class="dock-center" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#proof">Proof</a>
+      <a href="#lab">Koi Lab</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="dock-side dock-right">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" title="Toggle Shinjuku Koi / Matrix (M)">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="themeLabel">SHINJUKU KOI</span>
+        <kbd>M</kbd>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 01 Hero -->
+    <section class="hero" data-section="0">
+      <div class="hero-telemetry">
+        <span>┌ COORD: <strong id="telCoord">000, 000</strong> ┐</span>
+        <span>┌ SCROLL: <strong id="telScroll">00%</strong> ┐</span>
+        <span>┌ POND: <strong>CLICK TO FEED</strong> ┐</span>
+      </div>
+
+      <h1 class="hero-display">
+        <span class="mask-line"><span class="mask-inner">SYSTEMS</span></span>
+        <span class="mask-line"><span class="mask-inner"><em class="editorial-italic">crafted</em> <span class="accent-text">IN MOTION</span></span></span>
+        <span class="mask-line"><span class="mask-inner">DANIEL GODRI</span></span>
+      </h1>
+
+      <div class="hero-foot">
+        <p class="hero-manifesto">
+          I build fast Rust runtimes, reproducible AI &amp; SQL benchmarks, and tactile web interfaces — always shipped with measured limits.
+        </p>
+        <div class="hero-actions">
+          <a href="#work" class="btn-solid"><span>Explore Cases</span> <span aria-hidden="true">→</span></a>
+          <a href="#lab" class="btn-bracket">┌ Open Koi Lab ┐</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Pinned Horizontal Showcase -->
+    <section id="work" class="pinned-work" data-section="1">
+      <div class="work-header">
+        <div>
+          <span class="eyebrow">01 // SELECTED CASES (SCROLL OR CLICK)</span>
+          <h2>Engineered <em class="editorial-italic">Systems</em></h2>
+        </div>
+        <span class="work-counter" id="workCounter">01 / 06</span>
+      </div>
+
+      <div class="h-track" id="hTrack">
+        <article class="case-card" data-case="culling" tabindex="0">
+          <div class="case-media">
+            <img src="assets/gpu-terrain.jpg" alt="Godri-Culling GPU terrain" width="360" height="280" loading="eager" />
+            <div class="ribbed-glass" aria-hidden="true"></div>
+            <span class="art-badge">01 · GPU CULLING</span>
+          </div>
+          <h3>Godri-Culling</h3>
+          <p>GPU-driven terrain culling add-on for Sodium focused on frame stability.</p>
+        </article>
+
+        <article class="case-card" data-case="godri" tabindex="0">
+          <div class="case-media">
+            <img src="assets/ecos-da-vanguarda-cover.png" alt="Godri Browser Rust" width="360" height="280" loading="eager" />
+            <div class="ribbed-glass" aria-hidden="true"></div>
+            <span class="art-badge">02 · RUST BROWSER</span>
+          </div>
+          <h3>Godri Browser</h3>
+          <p>Native desktop browser in Rust with dual-engine architecture &amp; 1,600+ tests.</p>
+        </article>
+
+        <article class="case-card" data-case="jokenpo" tabindex="0">
+          <div class="case-media">
+            <img src="assets/jokenpo.png" alt="Jokenpô Playable Terminal" width="360" height="280" loading="eager" />
+            <div class="ribbed-glass" aria-hidden="true"></div>
+            <span class="art-badge">03 · PLAYABLE UI</span>
+          </div>
+          <h3>Jokenpô Engine</h3>
+          <p>5-mode playable terminal game with shared Node-tested rule engine.</p>
+        </article>
+
+        <article class="case-card" data-case="pulsehook" tabindex="0">
+          <div class="case-media">
+            <div class="case-art"><strong>113.4×</strong></div>
+            <div class="ribbed-glass" aria-hidden="true"></div>
+            <span class="art-badge">04 · FASTAPI + PG16</span>
+          </div>
+          <h3>PulseHook API</h3>
+          <p>Webhook ingestion behind Nginx TLS 1.3 with 50k-row CTE analytics.</p>
+        </article>
+
+        <article class="case-card" data-case="minecraft" tabindex="0">
+          <div class="case-media">
+            <div class="case-art"><strong>71/100</strong></div>
+            <div class="ribbed-glass" aria-hidden="true"></div>
+            <span class="art-badge">05 · AI AGENT</span>
+          </div>
+          <h3>Minecraft Agent</h3>
+          <p>Autonomous bot reaching diamond from unseen spawns (95% CI 62–80%).</p>
+        </article>
+
+        <article class="case-card" data-case="sql" tabindex="0">
+          <div class="case-media">
+            <div class="case-art"><strong>76.8×</strong></div>
+            <div class="ribbed-glass" aria-hidden="true"></div>
+            <span class="art-badge">06 · WASM + SQLITE</span>
+          </div>
+          <h3>SQL WASM Judge</h3>
+          <p>60k-row SQLite :memory: benchmark &amp; in-browser sql.js judge.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 Proof + Monumental Scrub -->
+    <section id="proof" class="proof-section" data-section="2">
+      <div class="scrub-bg" id="scrubBg" aria-hidden="true">SHINJUKU · KOI · MATRIX · SYSTEMS</div>
+      <div class="proof-inner">
+        <span class="eyebrow">02 // MEASURED PROOF</span>
+        <div class="proof-row">
+          <div class="proof-item"><strong>71/100</strong><span>Minecraft Agent (unseen starts)</span></div>
+          <div class="proof-item"><strong>113.4×</strong><span>PulseHook PG16 EXPLAIN ANALYZE</span></div>
+          <div class="proof-item"><strong>76.8×</strong><span>SQLite 60k-row benchmark</span></div>
+          <div class="proof-item"><strong>1.90×</strong><span>Playwright 4-worker POM</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Koi-ASCII Interactive Lab -->
+    <section id="lab" class="lab-section" data-section="3">
+      <div class="lab-head">
+        <span class="eyebrow">03 // KOI-ASCII LIVE ENGINE</span>
+        <h2>Command &amp; Pond <em class="editorial-italic">Controls</em></h2>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-panel">
+          <div class="lab-chips">
+            <button type="button" class="chip" data-cmd="help">help</button>
+            <button type="button" class="chip" data-cmd="stack">stack</button>
+            <button type="button" class="chip" data-cmd="koi">koi</button>
+            <button type="button" class="chip" data-cmd="matrix">matrix</button>
+            <button type="button" class="chip" data-cmd="clear">clear</button>
+          </div>
+          <div class="terminal-out" id="terminalOut" aria-live="polite">
+            <div><span class="accent-text">koi@shinjuku:~$</span> pond engine active. Click background to feed ASCII koi.</div>
+          </div>
+          <form class="terminal-form" id="terminalForm">
+            <label for="terminalInput" class="accent-text">koi@shinjuku:~$</label>
+            <input id="terminalInput" type="text" autocomplete="off" spellcheck="false" placeholder="help, stack, koi, matrix..." />
+          </form>
+        </div>
+
+        <div class="lab-panel lab-controls">
+          <label>ASCII Koi Count: <strong id="koiCountVal">9</strong>
+            <input id="koiCount" type="range" min="1" max="16" value="9" />
+          </label>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="chkPetals" checked /> Petals</label>
+            <label><input type="checkbox" id="chkCrt" checked /> CRT Scanlines</label>
+            <label><input type="checkbox" id="chkRain" /> Katakana Rain</label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Split-Screen Case Study Overlay -->
+  <div class="case-overlay" id="caseOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+    <div class="ov-left">
+      <span class="eyebrow" id="ovIndex">01 / 06</span>
+      <h2 id="ovTitle">Project</h2>
+      <p id="ovSummary"></p>
+      <div class="ov-metrics" id="ovMetrics"></div>
+      <div class="ov-actions">
+        <a id="ovLink" href="#" target="_blank" rel="noreferrer" class="btn-solid">View Repository →</a>
+        <button type="button" id="ovClose" class="btn-bracket">× Close Project</button>
+      </div>
+    </div>
+    <div class="ov-right" id="ovVisual"></div>
+  </div>
+
+  <footer id="contact" class="footer">
+    <div><span class="dock-hanko" aria-hidden="true">鯉</span> Daniel Godri Neto · Curitiba, BR · 2026</div>
+    <div class="footer-links">
+      <a href="https://github.com/DanielGodriNeto" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/danielgodrineto/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="mailto:godrineto@gmail.com">godrineto@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="koi-ascii-bg.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
