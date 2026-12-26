@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#0d0f14"/>
+  <rect x="80" y="80" width="1440" height="840" rx="24" fill="#13161f" stroke="#262b38" stroke-width="2"/>
+  <text x="140" y="165" fill="#ff4d00" font-family="monospace" font-size="24" letter-spacing="4">01 / RUST DUAL-ENGINE ARCHITECTURE</text>
+  <text x="140" y="245" fill="#f0f1fa" font-family="sans-serif" font-size="68" font-weight="700">Godri Browser</text>
+  <rect x="140" y="320" width="620" height="240" rx="16" fill="#1a1e2a" stroke="#ff4d00" stroke-width="2"/>
+  <text x="180" y="385" fill="#ff4d00" font-family="monospace" font-size="22">ENGINE A · CHROMIUM</text>
+  <text x="180" y="445" fill="#f0f1fa" font-family="sans-serif" font-size="34" font-weight="600">Full WebCompat &amp; WebGL2</text>
+  <text x="180" y="505" fill="#9aa0b4" font-family="monospace" font-size="20">Isolated Tab Sandbox · Strict IPC</text>
+  <rect x="840" y="320" width="620" height="240" rx="16" fill="#1a1e2a" stroke="#2e3547" stroke-width="2"/>
+  <text x="880" y="385" fill="#f0f1fa" font-family="monospace" font-size="22">ENGINE B · SERVO (RUST)</text>
+  <text x="880" y="445" fill="#f0f1fa" font-family="sans-serif" font-size="34" font-weight="600">Parallel Layout &amp; Stylo</text>
+  <text x="880" y="505" fill="#9aa0b4" font-family="monospace" font-size="20">Memory-safe · -38% Footprint</text>
+  <rect x="140" y="620" width="1320" height="220" rx="16" fill="#0f1219" stroke="#262b38" stroke-width="2"/>
+  <text x="180" y="695" fill="#9aa0b4" font-family="monospace" font-size="22">AUTOMATED VERIFICATION</text>
+  <text x="180" y="775" fill="#f0f1fa" font-family="monospace" font-size="56" font-weight="700">1,600+ TESTS PASSING</text>
+  <text x="1080" y="775" fill="#ff4d00" font-family="monospace" font-size="26">NATIVE RUST SHELL</text>
+</svg>

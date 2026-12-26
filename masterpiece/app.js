@@ -25,6 +25,21 @@
 
   if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.reveal-line', {
+      y: 36,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.09,
+      delay: 0.42,
+      ease: 'power4.out'
+    });
+    gsap.from('.hero-bio, .hero-hud', {
+      y: 20,
+      opacity: 0,
+      duration: 0.85,
+      delay: 0.65,
+      ease: 'power3.out'
+    });
     gsap.fromTo(
       '#koiFrameWrap',
       { scale: 0.94 },
@@ -40,9 +55,11 @@
   const marqueeTrack = document.getElementById('marqueeTrack');
   let mx = 0;
   function animateMarquee() {
-    mx -= 0.6;
-    if (mx < -1200) mx = 0;
-    if (marqueeTrack) marqueeTrack.style.transform = `translateX(${mx}px)`;
+    const half = marqueeTrack ? marqueeTrack.scrollWidth / 2 : 1200;
+    const vel = lenis ? Math.abs(lenis.velocity || 0) * 0.12 : 0;
+    mx -= 0.75 + Math.min(vel, 4);
+    if (half > 0 && mx <= -half) mx += half;
+    if (marqueeTrack) marqueeTrack.style.transform = `translate3d(${mx}px, 0, 0)`;
     requestAnimationFrame(animateMarquee);
   }
   animateMarquee();
@@ -183,7 +200,7 @@
     godri: {
       tag: '01 / RUST SYSTEMS',
       title: 'Godri Browser',
-      img: 'assets/ecos-da-vanguarda-cover.png',
+      img: 'assets/plate-godri.svg',
       summary: 'Dual-engine browser combining Chromium and Servo behind a native Rust UI shell.',
       limits: 'Measured: 1,600+ automated unit/integration tests. Limit: Servo engine experimental on complex WebGL2 apps.',
       repo: 'https://github.com/DanielGodriNeto',
@@ -211,7 +228,7 @@
     pulsehook: {
       tag: '02 / BACKEND & SQL',
       title: 'PulseHook API',
-      img: 'assets/projects.png',
+      img: 'assets/plate-pulsehook.svg',
       summary: 'High-throughput webhook ingestion & delivery service built with FastAPI, PostgreSQL 16, and Nginx TLS 1.3.',
       limits: 'Measured: 92.37% test coverage & 113.4× speedup on 50,000 rows (EXPLAIN ANALYZE).',
       repo: 'https://github.com/DanielGodriNeto',
@@ -240,7 +257,7 @@
     minecraft: {
       tag: '03 / AI AGENT',
       title: 'Minecraft Diamond Agent',
-      img: 'assets/proof.png',
+      img: 'assets/projects.png',
       summary: 'Autonomous 14-skill state-machine agent navigating unseen spawns to mine diamond.',
       limits: 'Measured: 71/100 runs with diamond (Easy, 1 base world, 95% CI 62–80%).',
       repo: 'https://github.com/DanielGodriNeto',
@@ -289,7 +306,7 @@
     overreact: {
       tag: '05 / QUANT LAB',
       title: 'Overreact',
-      img: 'assets/hero.png',
+      img: 'assets/plate-overreact.svg',
       summary: 'Quantitative backtesting lab with strict statistical boundary reporting.',
       limits: 'Measured: 54 tests, +1.36% avg gain across 293 simulated trades. Limit: indistinguishable from zero without top 3 days.',
       repo: 'https://github.com/DanielGodriNeto',

@@ -1,6 +1,7 @@
 (function () {
   const canvas = document.getElementById('webglStage');
-  const asciiEl = document.getElementById('asciiOverlay');
+  const asciiCanvas = document.getElementById('asciiCanvas');
+  const asciiCtx = asciiCanvas ? asciiCanvas.getContext('2d') : null;
   const rotReadout = document.getElementById('rotReadout');
   if (!canvas || typeof THREE === 'undefined') return;
 
@@ -15,9 +16,25 @@
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 100);
-  camera.position.set(0, 0, 7.2);
+  camera.position.set(0, 0, 7.6);
+
+  // Procedural Studio IBL via PMREMGenerator
+  try {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x181a24);
+    const envLight1 = new THREE.DirectionalLight(0xffffff, 3);
+    envLight1.position.set(5, 5, 5);
+    envScene.add(envLight1);
+    const envLight2 = new THREE.DirectionalLight(0xff4d00, 2);
+    envLight2.position.set(-5, -3, 2);
+    envScene.add(envLight2);
+    scene.environment = pmrem.fromScene(envScene).texture;
+    pmrem.dispose();
+  } catch (_) {}
 
   const rootGroup = new THREE.Group();
+  rootGroup.position.x = window.innerWidth > 900 ? 1.65 : 0;
   scene.add(rootGroup);
 
   const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
@@ -129,6 +146,7 @@
     cycleMorph() {
       state.morphIdx = (state.morphIdx + 1) % geometries.length;
       coreMesh.geometry = geometries[state.morphIdx];
+      coreMesh.scale.set(0.78, 0.78, 0.78);
       return state.morphIdx;
     },
     toggleWireframe() {
@@ -182,21 +200,37 @@
   const ramp = ' .:-=+*#%@';
 
   function renderAsciiFrame() {
-    if (!asciiEl || document.documentElement.getAttribute('data-theme') !== 'ascii') return;
-    sampleCtx.clearRect(0, 0, 96, 42);
-    sampleCtx.drawImage(canvas, 0, 0, 96, 42);
-    const data = sampleCtx.getImageData(0, 0, 96, 42).data;
-    let out = '';
-    for (let y = 0; y < 42; y++) {
-      for (let x = 0; x < 96; x++) {
-        const idx = (y * 96 + x) * 4;
-        const lum = (data[idx] * 0.299 + data[idx + 1] * 0.587 + data[idx + 2] * 0.114) / 255;
-        const ch = ramp[Math.min(ramp.length - 1, Math.floor(lum * ramp.length))];
-        out += ch;
-      }
-      out += '\n';
+    if (!asciiCanvas || !asciiCtx || document.documentElement.getAttribute('data-theme') !== 'ascii') return;
+    if (asciiCanvas.width !== window.innerWidth || asciiCanvas.height !== window.innerHeight) {
+      asciiCanvas.width = window.innerWidth;
+      asciiCanvas.height = window.innerHeight;
     }
-    asciiEl.textContent = out;
+    const cols = 108;
+    const rows = Math.max(28, Math.round(cols * (window.innerHeight / window.innerWidth) * 0.52));
+    if (sampleCanvas.width !== cols || sampleCanvas.height !== rows) {
+      sampleCanvas.width = cols;
+      sampleCanvas.height = rows;
+    }
+    sampleCtx.clearRect(0, 0, cols, rows);
+    sampleCtx.drawImage(canvas, 0, 0, cols, rows);
+    const data = sampleCtx.getImageData(0, 0, cols, rows).data;
+
+    asciiCtx.clearRect(0, 0, asciiCanvas.width, asciiCanvas.height);
+    const cw = asciiCanvas.width / cols;
+    const ch = asciiCanvas.height / rows;
+    asciiCtx.font = `600 ${Math.max(11, Math.floor(ch * 0.92))}px "IBM Plex Mono", monospace`;
+    asciiCtx.fillStyle = '#00ff66';
+    asciiCtx.textBaseline = 'top';
+
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const idx = (y * cols + x) * 4;
+        const lum = (data[idx] * 0.299 + data[idx + 1] * 0.587 + data[idx + 2] * 0.114) / 255;
+        if (lum < 0.08) continue;
+        const char = ramp[Math.min(ramp.length - 1, Math.floor(lum * ramp.length))];
+        asciiCtx.fillText(char, x * cw, y * ch);
+      }
+    }
   }
 
   let frame = 0;
@@ -212,6 +246,11 @@
     rootGroup.rotation.x = state.rotX;
     rootGroup.rotation.y = state.rotY;
     camera.position.z = state.zoom;
+
+    const coreTarget = state.exploded ? 1.14 : 1.0;
+    coreMesh.scale.x += (coreTarget - coreMesh.scale.x) * 0.12;
+    coreMesh.scale.y += (coreTarget - coreMesh.scale.y) * 0.12;
+    coreMesh.scale.z += (coreTarget - coreMesh.scale.z) * 0.12;
 
     const targetScale = state.exploded ? 1.72 : 1.0;
     shards.forEach((s, i) => {
@@ -245,5 +284,6 @@
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    rootGroup.position.x = window.innerWidth > 900 ? 1.65 : 0;
   });
 })();
