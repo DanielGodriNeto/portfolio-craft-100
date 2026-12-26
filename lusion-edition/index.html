@@ -7,20 +7,17 @@
   <meta name="description" content="Creative systems portfolio of Daniel Godri Neto. Rust engines, PostgreSQL APIs, AI agents and WebGL craft." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Lusion-style Preloader (000 -> 100) -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader-bar"><span id="preloaderBar"></span></div>
     <div class="preloader-count" id="preloaderCount">000</div>
   </div>
 
-  <!-- Custom Cursor -->
-  <div class="cursor-pill" id="cursorPill" aria-hidden="true">[VIEW CASE]</div>
+  <div class="cursor-pill" id="cursorPill" aria-hidden="true">[VIEW &amp; TEST]</div>
 
-  <!-- Floating Header (Lusion-style) -->
   <header class="site-header">
     <a href="#top" class="brand-mark">GODRI <span class="brand-kanji" aria-hidden="true">鯉</span></a>
 
@@ -30,33 +27,30 @@
         <span id="soundLabel">SOUND OFF</span>
       </button>
 
-      <button type="button" class="pill-btn" id="themeCycleBtn" title="Cycle Light / Dark / Matrix (M)">
+      <button type="button" class="pill-btn" id="themeCycleBtn" title="Cycle Light / Dark / ASCII / Death Note (M)">
         <span class="theme-dot" aria-hidden="true"></span>
         <span id="themeName">LIGHT</span>
       </button>
 
-      <a href="#contact" class="pill-btn pill-cta">LET'S TALK <span class="dot-accent" aria-hidden="true"></span></a>
-
+      <a href="#contact" class="pill-btn pill-cta magnetic">LET'S TALK <span class="dot-accent" aria-hidden="true"></span></a>
       <button type="button" class="pill-btn" id="menuBtn" aria-expanded="false">MENU <span aria-hidden="true">••</span></button>
     </div>
   </header>
 
-  <!-- Fullscreen Menu Overlay -->
   <div class="menu-overlay" id="menuOverlay" hidden>
     <div class="menu-inner">
       <button type="button" class="menu-close" id="menuClose">× CLOSE</button>
       <nav class="menu-links" aria-label="Menu">
         <a href="#top" class="menu-link">01 // HOME</a>
         <a href="#work" class="menu-link">02 // FEATURED WORK</a>
-        <a href="#koi-stage" class="menu-link">03 // KOI ENGINE</a>
-        <a href="#proof" class="menu-link">04 // MEASURED PROOF</a>
-        <a href="#contact" class="menu-link">05 // CONTACT</a>
+        <a href="#architecture" class="menu-link">03 // ARCHITECTURE</a>
+        <a href="#koi-stage" class="menu-link">04 // KOI ENGINE</a>
+        <a href="#proof" class="menu-link">05 // MEASURED PROOF</a>
       </nav>
     </div>
   </div>
 
   <main id="top">
-    <!-- Hero with 3D Three.js Stage (Lusion-style) -->
     <section class="hero">
       <div class="hero-copy">
         <h1 class="hero-title">
@@ -71,109 +65,149 @@
 
       <div class="webgl-stage">
         <canvas id="threeHero"></canvas>
+        <pre class="ascii-hero" id="asciiHero" aria-hidden="true"></pre>
+
+        <!-- Death Note ASCII Overlay (active in deathnote theme) -->
+        <div class="dn-overlay" id="dnOverlay">
+          <pre class="dn-ascii" aria-hidden="true">
+   ______   _______  _______ _________          _        _______ _________ _______
+  (  __  \ (  ____ \(  ___  )\__   __/|\     /|( (    /|(  ___  )\__   __/(  ____ \
+  | (  \  )| (    \/| (   ) |   ) (   | )   ( ||  \  ( || (   ) |   ) (   | (    \/
+  | |   ) || (__    | (___) |   | |   | (___) ||   \ | || |   | |   | |   | (__
+  | |   | ||  __)   |  ___  |   | |   |  ___  || (\ \) || |   | |   | |   |  __)
+  | |   ) || (      | (   ) |   | |   | (   ) || | \   || |   | |   | |   | (
+  | (__/  )| (____/\| )   ( |   | |   | )   ( || )  \  || (___) |   | |   | (____/\
+  (______/ (_______/|/     \|   )_(   |/     \||/    )_)(_______)   )_(   (_______/
+          </pre>
+          <div class="dn-rules">
+            <p><strong>RULE I:</strong> Every benchmark ships with its exact confidence interval and limit.</p>
+            <p><strong>RULE II:</strong> Any bug written in the DEV NOTE below is struck from production.</p>
+            <form class="dn-form" id="dnForm">
+              <input id="dnInput" type="text" placeholder="Write a bug to eliminate..." autocomplete="off" />
+              <button type="submit">STRIKE</button>
+            </form>
+            <ul class="dn-list" id="dnList"></ul>
+          </div>
+        </div>
+
         <div class="stage-overlay">
           <span>+</span>
-          <span>MOVE CURSOR TO ORBIT · SCROLL TO EXPLORE</span>
+          <span>DRAG TO ORBIT 360° · CLICK TO PULSE · SCROLL TO EXPLORE</span>
           <span>+</span>
         </div>
       </div>
     </section>
 
-    <!-- Featured Work (2-Column Landscape Grid with Real Screenshots) -->
+    <!-- Kinetic Marquee -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>RUST · FASTAPI · POSTGRESQL 16 · THREE.JS · PLAYWRIGHT · KOI ASCII · </span>
+        <span>RUST · FASTAPI · POSTGRESQL 16 · THREE.JS · PLAYWRIGHT · KOI ASCII · </span>
+      </div>
+    </div>
+
+    <!-- Featured Work -->
     <section id="work" class="work-section">
       <div class="section-head">
         <div>
-          <span class="eyebrow">01 // FEATURED WORK</span>
+          <span class="eyebrow">01 // FEATURED WORK (CLICK TO OPEN &amp; TEST)</span>
           <h2>Selected Engineering</h2>
         </div>
-        <span class="head-note">06 VERIFIED REPOSITORIES</span>
+        <span class="head-note">06 INTERACTIVE CASES</span>
       </div>
 
       <div class="work-grid" id="workGrid">
         <article class="project-card" data-case="culling" tabindex="0">
-          <div class="project-media">
-            <img src="assets/gpu-terrain.jpg" alt="Godri-Culling GPU terrain" width="1600" height="900" loading="eager" />
-          </div>
+          <div class="project-media"><img src="assets/gpu-terrain.jpg" alt="Godri-Culling GPU terrain" width="1600" height="900" loading="eager" /></div>
           <div class="project-meta">
-            <span class="scramble-tag" data-text="GRAPHICS • SODIUM • GPU CULLING">GRAPHICS • SODIUM • GPU CULLING</span>
+            <span class="scramble-tag">GRAPHICS • SODIUM • GPU CULLING</span>
             <h3 class="roll-title" data-title="Godri-Culling">Godri-Culling</h3>
           </div>
         </article>
 
         <article class="project-card" data-case="godri" tabindex="0">
-          <div class="project-media">
-            <img src="assets/ecos-da-vanguarda-cover.png" alt="Godri Browser Rust" width="858" height="475" loading="eager" />
-          </div>
+          <div class="project-media"><img src="assets/ecos-da-vanguarda-cover.png" alt="Godri Browser Rust" width="858" height="475" loading="eager" /></div>
           <div class="project-meta">
-            <span class="scramble-tag" data-text="RUST • DUAL-ENGINE • 1,600+ TESTS">RUST • DUAL-ENGINE • 1,600+ TESTS</span>
+            <span class="scramble-tag">RUST • DUAL-ENGINE • 1,600+ TESTS</span>
             <h3 class="roll-title" data-title="Godri Browser">Godri Browser</h3>
           </div>
         </article>
 
         <article class="project-card" data-case="jokenpo" tabindex="0">
-          <div class="project-media">
-            <img src="assets/jokenpo.png" alt="Jokenpô Playable Terminal" width="1800" height="1502" loading="eager" />
-          </div>
+          <div class="project-media"><img src="assets/jokenpo.png" alt="Jokenpô Playable Terminal" width="1800" height="1502" loading="eager" /></div>
           <div class="project-meta">
-            <span class="scramble-tag" data-text="PLAYABLE UI • NODE TESTED • 5 MODES">PLAYABLE UI • NODE TESTED • 5 MODES</span>
+            <span class="scramble-tag">PLAYABLE UI • NODE TESTED • 5 MODES</span>
             <h3 class="roll-title" data-title="Jokenpô Engine">Jokenpô Engine</h3>
           </div>
         </article>
 
         <article class="project-card" data-case="pulsehook" tabindex="0">
-          <div class="project-media">
-            <img src="assets/projects.png" alt="PulseHook API" width="1920" height="1200" loading="eager" />
-          </div>
+          <div class="project-media"><img src="assets/projects.png" alt="PulseHook API" width="1920" height="1200" loading="eager" /></div>
           <div class="project-meta">
-            <span class="scramble-tag" data-text="FASTAPI • PG16 • 113.4X SPEEDUP">FASTAPI • PG16 • 113.4X SPEEDUP</span>
+            <span class="scramble-tag">FASTAPI • PG16 • 113.4X SPEEDUP</span>
             <h3 class="roll-title" data-title="PulseHook API">PulseHook API</h3>
           </div>
         </article>
 
         <article class="project-card" data-case="minecraft" tabindex="0">
-          <div class="project-media">
-            <img src="assets/proof.png" alt="Minecraft Diamond Agent" width="1920" height="1200" loading="eager" />
-          </div>
+          <div class="project-media"><img src="assets/proof.png" alt="Minecraft Diamond Agent" width="1920" height="1200" loading="eager" /></div>
           <div class="project-meta">
-            <span class="scramble-tag" data-text="AI AGENT • 71/100 RUNS • 14 SKILLS">AI AGENT • 71/100 RUNS • 14 SKILLS</span>
+            <span class="scramble-tag">AI AGENT • 71/100 RUNS • 14 SKILLS</span>
             <h3 class="roll-title" data-title="Minecraft Agent">Minecraft Agent</h3>
           </div>
         </article>
 
         <article class="project-card" data-case="overreact" tabindex="0">
-          <div class="project-media">
-            <img src="assets/hero.png" alt="Overreact Quant Lab" width="1920" height="1200" loading="eager" />
-          </div>
+          <div class="project-media"><img src="assets/hero.png" alt="Overreact Quant Lab" width="1920" height="1200" loading="eager" /></div>
           <div class="project-meta">
-            <span class="scramble-tag" data-text="QUANT LAB • 54 TESTS • BONFERRONI">QUANT LAB • 54 TESTS • BONFERRONI</span>
+            <span class="scramble-tag">QUANT LAB • 54 TESTS • BONFERRONI</span>
             <h3 class="roll-title" data-title="Overreact Lab">Overreact Lab</h3>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Exo Ape-style Scrub Section with Live 665-line koi-real.html -->
+    <!-- Interactive Architecture Accordion -->
+    <section id="architecture" class="arch-section">
+      <span class="eyebrow">02 // ARCHITECTURE &amp; CAPABILITIES</span>
+      <div class="arch-list">
+        <details class="arch-item" open>
+          <summary><span>01 // Systems &amp; Native Runtimes (Rust)</span><span>+</span></summary>
+          <p>Dual-engine browser architecture (Chromium + Servo), native vector chrome, IPC isolation and 1,600+ automated tests.</p>
+        </details>
+        <details class="arch-item">
+          <summary><span>02 // Backend, SQL &amp; Benchmarks (FastAPI + PostgreSQL 16)</span><span>+</span></summary>
+          <p>Nginx TLS 1.3, Alembic migrations, CTE analytics verified with EXPLAIN ANALYZE (113.4× speedup on 50k rows) and sql.js WASM.</p>
+        </details>
+        <details class="arch-item">
+          <summary><span>03 // AI Agents &amp; Reproducible Testing (Python + Playwright)</span><span>+</span></summary>
+          <p>A/B agent evaluation with explicit confidence intervals (71/100, 95% CI 62–80%) and strict TypeScript POM suites.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Clean Koi-ASCII Stage (No giant slider bar) -->
     <section id="koi-stage" class="scrub-section">
       <div class="scrub-words" aria-hidden="true">
         <span id="scrubLeft">KOI</span>
         <span id="scrubRight">ENGINE</span>
       </div>
-      <div class="koi-frame-wrap" id="koiWrap">
-        <iframe src="koi-real.html" title="Carpas ASCII Live Simulator"></iframe>
+      <div class="koi-frame-wrap">
+        <iframe src="koi-clean.html" title="Carpas ASCII Live Simulator"></iframe>
       </div>
       <p class="scrub-caption">
-        665-line pure JS ASCII physics simulator (SS=2 supersampling, Bayer 4×4 dithering, 2D wave equation). Click inside to feed the Koi.
+        665-line pure JS ASCII physics simulator (SS=2 supersampling, 2D wave equation). Click inside the water to feed the Koi.
       </p>
     </section>
 
     <!-- Measured Proof -->
     <section id="proof" class="proof-section">
-      <span class="eyebrow">02 // MEASURED PROOF &amp; LIMITS</span>
+      <span class="eyebrow">03 // MEASURED PROOF &amp; LIMITS</span>
       <div class="proof-grid">
-        <div class="proof-cell"><strong>71/100</strong><span>Minecraft Agent (Easy, 1 world, 95% CI 62–80%)</span></div>
-        <div class="proof-cell"><strong>113.4×</strong><span>PulseHook PG16 CTEs (50k rows EXPLAIN ANALYZE)</span></div>
-        <div class="proof-cell"><strong>76.8×</strong><span>SQLite 60k-row :memory: benchmark (17/17 pytest)</span></div>
-        <div class="proof-cell"><strong>1.90×</strong><span>Playwright 4-worker POM speedup (8/8 specs)</span></div>
+        <div class="proof-cell"><strong class="count-num" data-val="71" data-suffix="/100">71/100</strong><span>Minecraft Agent (Easy, 1 world, 95% CI 62–80%)</span></div>
+        <div class="proof-cell"><strong class="count-num" data-val="113.4" data-dec="1" data-suffix="×">113.4×</strong><span>PulseHook PG16 CTEs (50k rows EXPLAIN ANALYZE)</span></div>
+        <div class="proof-cell"><strong class="count-num" data-val="76.8" data-dec="1" data-suffix="×">76.8×</strong><span>SQLite 60k-row :memory: benchmark (17/17 pytest)</span></div>
+        <div class="proof-cell"><strong class="count-num" data-val="1.90" data-dec="2" data-suffix="×">1.90×</strong><span>Playwright 4-worker POM speedup (8/8 specs)</span></div>
       </div>
     </section>
   </main>
@@ -190,13 +224,14 @@
     </div>
   </footer>
 
-  <!-- Split-Screen Case Study Modal -->
+  <!-- Interactive Case Study Modal -->
   <div class="case-modal" id="caseModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle">
     <div class="cm-left">
       <span class="eyebrow" id="cmCat">SYSTEMS</span>
       <h2 id="cmTitle">PROJECT</h2>
       <p id="cmDesc"></p>
       <div class="cm-specs" id="cmSpecs"></div>
+      <div class="cm-demo" id="cmDemo"></div>
       <div class="cm-actions">
         <a id="cmRepo" href="#" target="_blank" rel="noreferrer" class="pill-btn pill-cta">VIEW REPOSITORY →</a>
         <button type="button" id="cmClose" class="pill-btn">× CLOSE</button>

@@ -22,24 +22,29 @@ await page.goto(url, { waitUntil: 'networkidle' });
 await page.waitForTimeout(900);
 await page.screenshot({ path: path.join(outDir, '01-hero-light.png') });
 
-await page.evaluate(() => document.querySelector('#work')?.scrollIntoView({ behavior: 'instant' }));
-await page.waitForTimeout(500);
-await page.hover('.project-card[data-case="culling"]');
+await page.click('#themeCycleBtn');
+await page.waitForTimeout(400);
+await page.screenshot({ path: path.join(outDir, '02-hero-dark.png') });
+
+await page.click('#themeCycleBtn');
+await page.waitForTimeout(450);
+await page.screenshot({ path: path.join(outDir, '03-hero-ascii.png') });
+
+await page.click('#themeCycleBtn');
+await page.waitForTimeout(450);
+await page.screenshot({ path: path.join(outDir, '04-hero-deathnote.png') });
+
+await page.click('#themeCycleBtn'); // back to LIGHT
+await page.click('.project-card[data-case="jokenpo"]');
 await page.waitForTimeout(300);
-await page.screenshot({ path: path.join(outDir, '02-work-light.png') });
-
-await page.evaluate(() => window.scrollTo(0, 0));
-await page.click('#themeCycleBtn');
-await page.waitForTimeout(450);
-await page.screenshot({ path: path.join(outDir, '03-hero-dark.png') });
-
-await page.click('#themeCycleBtn');
-await page.waitForTimeout(450);
-await page.screenshot({ path: path.join(outDir, '04-hero-matrix.png') });
+await page.click('[data-jk="Rock"]');
+await page.waitForTimeout(200);
+await page.screenshot({ path: path.join(outDir, '05-modal-interactive.png') });
+await page.click('#cmClose');
 
 await page.evaluate(() => document.querySelector('#koi-stage')?.scrollIntoView({ behavior: 'instant' }));
-await page.waitForTimeout(700);
-await page.screenshot({ path: path.join(outDir, '05-koi-scrub.png') });
+await page.waitForTimeout(600);
+await page.screenshot({ path: path.join(outDir, '06-koi-clean.png') });
 
 const brokenImgs = await page.evaluate(() =>
   Array.from(document.querySelectorAll('img')).filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src)
@@ -47,9 +52,9 @@ const brokenImgs = await page.evaluate(() =>
 
 await page.setViewportSize({ width: 390, height: 844 });
 await page.evaluate(() => window.scrollTo(0, 0));
-await page.waitForTimeout(400);
+await page.waitForTimeout(350);
 const mobileOverflowPx = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-await page.screenshot({ path: path.join(outDir, '06-mobile.png') });
+await page.screenshot({ path: path.join(outDir, '07-mobile.png') });
 
 await browser.close();
 console.log(JSON.stringify({ consoleErrors, pageErrors, failed404, brokenImgs, mobileOverflowPx }, null, 2));
