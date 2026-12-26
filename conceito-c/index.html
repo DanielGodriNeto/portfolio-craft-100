@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Mancato — Revista Cinematográfica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Preloader 000 -> 100 com selo hanko 鯉 e cortina clip-path -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="hanko" title="Selo Hanko">鯉</div>
+      <div class="preloader__counter" id="preloader-counter">000</div>
+      <div class="preloader__meta">EDIÇÃO 03 · SUMI-E × MATRIX</div>
+    </div>
+  </div>
+
+  <!-- Canvas fluido sumi-e / Matrix reativo à velocidade do mouse -->
+  <canvas id="fluid-canvas" class="fluid-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scrollbar customizada lateral -->
+  <aside class="custom-scrollbar" aria-hidden="true">
+    <div class="custom-scrollbar__track">
+      <div class="custom-scrollbar__thumb" id="scroll-thumb"></div>
+    </div>
+    <span class="custom-scrollbar__pct" id="scroll-pct">00%</span>
+  </aside>
+
+  <!-- Header minimalista -->
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__hanko">鯉</span>
+      <span>DANIEL MANCATO</span>
+    </div>
+    <nav class="topbar__nav">
+      <a href="#obras">OBRAS</a>
+      <a href="#more-projects">ARQUIVO</a>
+      <button id="audio-toggle" class="audio-btn" type="button" aria-pressed="false">
+        <span class="audio-btn__dot"></span>
+        <span id="audio-label">SOM: OFF</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="smooth-wrapper">
+    <!-- Capa editorial monumental -->
+    <section class="hero">
+      <div class="hero__kicker">REVISTA CINEMATOGRÁFICA · VOL. III</div>
+      <h1 class="hero__title">
+        <span class="hero__syne">MANCATO</span>
+        <span class="hero__serif"><em>engenharia</em> &amp; forma</span>
+      </h1>
+      <div class="hero__footer">
+        <p class="hero__lead">
+          Sistemas gráficos em tempo real, áudio espacial e interfaces de alta precisão.
+        </p>
+        <div class="hero__scroll-hint">ROLE PARA EXPLORAR ↓</div>
+      </div>
+    </section>
+
+    <!-- Seletor de modo Vertical / Horizontal / Grid (obys.agency) -->
+    <section id="obras" class="works-section">
+      <div class="works-header">
+        <div class="works-header__left">
+          <span class="mono-label">SELEÇÃO DE OBRAS</span>
+          <h2>Índice Visual</h2>
+        </div>
+        <div class="mode-switcher" role="group" aria-label="Modo de visualização">
+          <button class="mode-btn is-active" data-mode="vertical" type="button">VERTICAL</button>
+          <button class="mode-btn" data-mode="horizontal" type="button">HORIZONTAL</button>
+          <button class="mode-btn" data-mode="grid" type="button">GRID</button>
+        </div>
+      </div>
+
+      <div id="works-stage" class="works-stage mode-vertical">
+        <article class="work-card" data-project="gpu-terrain" tabindex="0">
+          <div class="work-card__media">
+            <img src="assets/gpu-terrain.jpg" alt="GPU Terrain Engine" loading="lazy" />
+          </div>
+          <div class="work-card__info">
+            <span class="work-card__num">01 / 03</span>
+            <h3 class="work-card__title">GPU Terrain Engine</h3>
+            <p class="work-card__sub"><em>Compute Shaders · WebGPU / GLSL</em></p>
+            <span class="work-card__cta">ABRIR ESTUDO →</span>
+          </div>
+        </article>
+
+        <article class="work-card" data-project="ecos-vanguarda" tabindex="0">
+          <div class="work-card__media">
+            <img src="assets/ecos-da-vanguarda-cover.png" alt="Ecos da Vanguarda" loading="lazy" />
+          </div>
+          <div class="work-card__info">
+            <span class="work-card__num">02 / 03</span>
+            <h3 class="work-card__title">Ecos da Vanguarda</h3>
+            <p class="work-card__sub"><em>Narrativa Interativa · Áudio Espacial</em></p>
+            <span class="work-card__cta">ABRIR ESTUDO →</span>
+          </div>
+        </article>
+
+        <article class="work-card" data-project="jokenpo" tabindex="0">
+          <div class="work-card__media">
+            <img src="assets/jokenpo.png" alt="Jokenpô Arena" loading="lazy" />
+          </div>
+          <div class="work-card__info">
+            <span class="work-card__num">03 / 03</span>
+            <h3 class="work-card__title">Jokenpô Arena</h3>
+            <p class="work-card__sub"><em>Visão Computacional · Tempo Real</em></p>
+            <span class="work-card__cta">ABRIR ESTUDO →</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Rodapé More Projects com tipografia gigante passando atrás dos cards -->
+    <footer id="more-projects" class="more-projects">
+      <div class="more-projects__bg-type" aria-hidden="true">
+        <span>MORE PROJECTS · ARCHIVE · MORE PROJECTS ·</span>
+      </div>
+      <div class="more-projects__cards">
+        <a class="mini-card" href="#obras" data-project="gpu-terrain">
+          <span class="mini-card__idx">01</span>
+          <strong>GPU Terrain</strong>
+          <span>60 FPS · Procedural</span>
+        </a>
+        <a class="mini-card" href="#obras" data-project="ecos-vanguarda">
+          <span class="mini-card__idx">02</span>
+          <strong>Ecos da Vanguarda</strong>
+          <span>WebAudio · Editorial</span>
+        </a>
+        <a class="mini-card" href="#obras" data-project="jokenpo">
+          <span class="mini-card__idx">03</span>
+          <strong>Jokenpô Arena</strong>
+          <span>MediaPipe · Canvas</span>
+        </a>
+      </div>
+      <div class="more-projects__bottom">
+        <span>© 2026 DANIEL MANCATO</span>
+        <span>REVISTA CINEMATOGRÁFICA · CONCEITO C</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Case Study Split-Screen Overlay -->
+  <div id="case-overlay" class="case-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <button id="case-close" class="case-overlay__close" type="button">FECHAR [ESC]</button>
+    <div class="case-overlay__split">
+      <div class="case-overlay__left">
+        <img id="case-img" src="" alt="" />
+      </div>
+      <div class="case-overlay__right">
+        <span id="case-tag" class="mono-label"></span>
+        <h2 id="case-title" class="case-overlay__title"></h2>
+        <p id="case-desc" class="case-overlay__desc"></p>
+        <dl class="case-overlay__specs" id="case-specs"></dl>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="fluid-bg.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
